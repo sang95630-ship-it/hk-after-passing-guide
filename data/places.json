@@ -213,11 +213,11 @@
       "phones": [{ "label": "火葬場", "num": "25561377" }],
       "transport": {
         "mtr": ["柴灣站 C 出口（港鐵街道圖列出往「歌連臣角」的接駁路線）"],
-        "minibus": ["專線小巴 18M：柴灣站 C 出口往歌連臣角（港鐵街道圖註明只於特定日期或時間提供服務；班次及下車站未經官方核實）"]
+        "minibus": ["專線小巴 18M：柴灣站巴士總站（C 出口）往歌連臣角（懲教所）。每日 8:00、12:30、16:45 開出，另有 10:00、15:00 兩班（每星期其中一天不設）。沿途車站列有柴灣華人永遠墳場第一、第二靈灰閣及歌連臣角懲教所，沒有列出火葬場站，請向司機查詢落車位置"]
       },
       "transportStatus": "partial",
       "notes": ["地址按食環署設施位置資料所列火葬場地址；建築署及食環署部分資料寫作「歌連臣角」，與「哥連臣角」為同一地方。"],
-      "sources": ["fehd_intro", "fehd_map_xml", "fehd_map_xml_en", "mtr_map_chw", "gia_chungyeung2025"],
+      "sources": ["fehd_intro", "fehd_map_xml", "fehd_map_xml_en", "mtr_map_chw", "gia_chungyeung2025", "td_gmb_18m"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -231,10 +231,13 @@
       "mapQuery": "鑽石山火葬場",
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "火葬場", "num": "23259996" }],
-      "transport": { "mtr": ["港鐵鑽石山站及黃大仙站街道圖未有列出鑽石山火葬場，請按上方「開啟公共交通路線」查路線。"] },
-      "transportStatus": "unlisted",
-      "notes": ["地址按食環署設施位置資料所列火葬場地址。", "港鐵鑽石山站及黃大仙站街道圖都沒有列出火葬場；鑽石山站街道圖所列往「鑽石山墳場」的小巴不等同往火葬場，故未列出。"],
-      "sources": ["fehd_intro", "fehd_map_xml", "fehd_map_xml_en", "mtr_map_dih", "mtr_map_wts"],
+      "transport": {
+        "mtr": ["黃大仙站，轉乘專線小巴 33M（港鐵街道圖未有列出火葬場，出口未經核實）"],
+        "minibus": ["專線小巴 33M：黃大仙站（正德街，黃大仙下邨龍興樓外）往海港花園，在「蒲崗村道，鑽石山火葬場外」落車；回程在「蒲崗村道，鑽石山火葬場對面」上車。約每 4 至 7 分鐘一班（黃大仙站開出 6:27 至凌晨 0:30）"]
+      },
+      "transportStatus": "partial",
+      "notes": ["地址按食環署設施位置資料所列火葬場地址。", "港鐵鑽石山站及黃大仙站街道圖都沒有列出火葬場；小巴 33M 的車站名稱來自運輸署專線小巴開放數據。"],
+      "sources": ["fehd_intro", "fehd_map_xml", "fehd_map_xml_en", "mtr_map_dih", "mtr_map_wts", "td_gmb_33m"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -266,11 +269,11 @@
       "phones": [{ "label": "火葬場", "num": "26995090" }],
       "transport": {
         "mtr": ["大圍站 D 或 G 出口（港鐵街道圖列出富山火葬場）"],
-        "minibus": ["專線小巴 64K：大圍站 A 出口往「富山」（港鐵街道圖；未寫明在火葬場停站）"]
+        "minibus": ["專線小巴 64K：大圍站 A 出口（村南道）往富山，總站為「下城門道，近富山火葬場」；約每 20 分鐘一班（大圍站開出 6:40–23:40）"]
       },
       "transportStatus": "verified",
       "notes": ["地址按政府電話簿所列火葬場辦事處地址；食環署所列富山紀念花園（同一場地）地址為新界沙田大圍下城門道。"],
-      "sources": ["fehd_intro", "fehd_map_xml", "gov_dir_fs", "gov_dir_fs_en", "fehd_garden", "fehd_garden_en", "mtr_map_taw", "gia_chungyeung2025"],
+      "sources": ["fehd_intro", "fehd_map_xml", "gov_dir_fs", "gov_dir_fs_en", "fehd_garden", "fehd_garden_en", "mtr_map_taw", "gia_chungyeung2025", "td_gmb_64k"],
       "verifiedAt": "2026-12-12"
     },
     {

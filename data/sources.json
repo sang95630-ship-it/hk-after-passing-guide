@@ -538,5 +538,23 @@
     "title": "辦理死亡登記單張（06/2024）",
     "url": "https://www.immd.gov.hk/pdf/Leaflet_HowtoApply_Death_TC_web.pdf",
     "verifiedAt": "2026-12-12"
+  },
+  "td_gmb_18m": {
+    "org": "運輸署",
+    "title": "專線小巴路線資料（開放數據）：港島 18M",
+    "url": "https://data.etagmb.gov.hk/route/HKI/18M",
+    "verifiedAt": "2026-12-12"
+  },
+  "td_gmb_64k": {
+    "org": "運輸署",
+    "title": "專線小巴路線資料（開放數據）：新界 64K",
+    "url": "https://data.etagmb.gov.hk/route/NT/64K",
+    "verifiedAt": "2026-12-12"
+  },
+  "td_gmb_33m": {
+    "org": "運輸署",
+    "title": "專線小巴路線資料（開放數據）：九龍 33M",
+    "url": "https://data.etagmb.gov.hk/route/KLN/33M",
+    "verifiedAt": "2026-12-12"
   }
 }
