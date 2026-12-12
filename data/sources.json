@@ -556,5 +556,11 @@
     "title": "專線小巴路線資料（開放數據）：九龍 33M",
     "url": "https://data.etagmb.gov.hk/route/KLN/33M",
     "verifiedAt": "2026-12-12"
+  },
+  "csb_panel_202509": {
+    "org": "公務員事務局",
+    "title": "立法會文件：《行政長官 2025 年施政報告》公務員事務局的政策措施（2025-09-29，第 23 段：擴展恩恤假）",
+    "url": "https://www.csb.gov.hk/tc_chi/info/files/20250929_Panel_c.pdf",
+    "verifiedAt": "2026-12-12"
   }
 }
