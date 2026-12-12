@@ -31,12 +31,23 @@ for (let i = 0; i < list.length; i += 6) {
   const batch = list.slice(i, i + 6);
   results.push(...await Promise.all(batch.map(async (u) => ({ url: u, status: await check(u) }))));
 }
-const bad = results.filter((r) => r.status !== 200);
-console.log(`Checked ${results.length} URLs: ${results.length - bad.length} OK, ${bad.length} not 200`);
-bad.forEach((r) => console.log(`  [${r.status}] ${r.url}`));
-
 const now = Date.now();
 const age = (d) => Math.floor((now - Date.parse(d + 'T00:00:00+08:00')) / 864e5);
+
+// Hosts behind a bot challenge (e.g. Cloudflare) that refuse automated checks with 403/503.
+// Each URL on these hosts must be opened by a person in a normal browser; record the date here.
+// Only 403/503 are excused: any other status (e.g. 404) still fails.
+const BOT_PROTECTED = {
+  'education.ia.org.hk': { reason: 'Cloudflare challenge', manuallyVerified: '2026-12-12' },
+  'www.ia.org.hk': { reason: 'Cloudflare challenge', manuallyVerified: '2026-12-12' },
+};
+const botHost = (u) => BOT_PROTECTED[new URL(u).hostname];
+const excused = results.filter((r) => r.status !== 200 && (r.status === 403 || r.status === 503) && botHost(r.url));
+const bad = results.filter((r) => r.status !== 200 && !excused.includes(r));
+console.log(`Checked ${results.length} URLs: ${results.length - bad.length - excused.length} OK, ${excused.length} bot-protected (manually verified), ${bad.length} not 200`);
+bad.forEach((r) => console.log(`  [${r.status}] ${r.url}`));
+excused.forEach((r) => { const h = botHost(r.url); console.log(`  [${r.status} bot-protected: ${h.reason}; manually verified ${h.manuallyVerified}] ${r.url}`); if (age(h.manuallyVerified) > DAYS) { console.log(`    manual verification older than ${DAYS} days: re-check in a browser and update BOT_PROTECTED`); bad.push(r); } });
+
 const stale = [];
 for (const [id, s] of Object.entries(sources)) if (age(s.verifiedAt) > DAYS) stale.push(`source ${id} (${s.verifiedAt})`);
 for (const p of steps.phases) for (const it of p.items) if (age(it.verifiedAt) > DAYS) stale.push(`step ${it.id} (${it.verifiedAt})`);
