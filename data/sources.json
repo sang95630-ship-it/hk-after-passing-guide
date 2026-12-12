@@ -520,5 +520,23 @@
     "title": "葵芳站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/kwf.pdf",
     "verifiedAt": "2026-12-12"
+  },
+  "legco_ps_202403": {
+    "org": "立法會",
+    "title": "CB(4)302/2024(04) 號文件：公務員事務委員會（2024-03-18，第 11 段：婚假和恩恤假）",
+    "url": "https://www.legco.gov.hk/yr2024/chinese/panels/ps/papers/ps20240318cb4-302-4-c.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "ia_edu_faq": {
+    "org": "保險業監管局",
+    "title": "投保注意事項：索償程序（假如親人不幸離世，應如何向保險公司申索賠償？）",
+    "url": "https://education.ia.org.hk/tc/faq.html",
+    "verifiedAt": "2026-12-12"
+  },
+  "immd_leaflet_death": {
+    "org": "入境事務處",
+    "title": "辦理死亡登記單張（06/2024）",
+    "url": "https://www.immd.gov.hk/pdf/Leaflet_HowtoApply_Death_TC_web.pdf",
+    "verifiedAt": "2026-12-12"
   }
 }

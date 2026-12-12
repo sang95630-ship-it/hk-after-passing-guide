@@ -1,5 +1,5 @@
 /* Offline support: cache the app shell and data. Bump VERSION after changing any file. */
-const VERSION = 'hkapg-v8';
+const VERSION = 'hkapg-v9';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'assets/css/style.css', 'assets/js/app.js',

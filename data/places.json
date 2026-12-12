@@ -9,7 +9,7 @@
     { "id": "custom", "label": "自選", "query": "" }
   ],
   "notes": {
-    "taxi": "的士按運輸署公布的收費表以咪錶計算，另有附加費（例如行李、隧道）。車程及車費視乎路面情況，本網站不提供估算；可按「開啟路線」切換駕車模式參考時間。",
+    "taxi": "的士按運輸署公布的收費表以咪錶計算，另有附加費（例如行李、隧道）。車程及車費視乎路面情況，本網站不提供估算；可按「開啟公共交通路線」後切換駕車模式參考時間。",
     "bus": "巴士及小巴路線容易更改，本網站只列出已核實的主要路線，請以營辦商最新公布為準，並以地圖連結作後備。"
   },
   "groups": [
@@ -131,8 +131,8 @@
         { "label": "查詢", "num": "25704318" },
         { "label": "查詢", "num": "25725286" }
       ],
-      "transport": { "mtr": ["鄰近港鐵站：銅鑼灣站（未經官方核實，請以地圖確認）"] },
-      "transportStatus": "pending",
+      "transport": { "mtr": ["港鐵銅鑼灣站街道圖未有列出此辦事處，請按上方「開啟公共交通路線」查路線。"] },
+      "transportStatus": "unlisted",
       "notes": ["辦理骨灰龕位、紀念花園撒灰、海上撒灰等申請。電郵：cc@fehd.gov.hk"],
       "sources": ["fehd_intro", "fehd_intro_en", "fehd_niche_app", "fehd_sea"],
       "verifiedAt": "2026-12-12"
@@ -231,8 +231,8 @@
       "mapQuery": "鑽石山火葬場",
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "火葬場", "num": "23259996" }],
-      "transport": { "mtr": ["鄰近港鐵站：鑽石山站（未經官方核實，請以地圖確認）"] },
-      "transportStatus": "pending",
+      "transport": { "mtr": ["港鐵鑽石山站及黃大仙站街道圖未有列出鑽石山火葬場，請按上方「開啟公共交通路線」查路線。"] },
+      "transportStatus": "unlisted",
       "notes": ["地址按食環署設施位置資料所列火葬場地址。", "港鐵鑽石山站及黃大仙站街道圖都沒有列出火葬場；鑽石山站街道圖所列往「鑽石山墳場」的小巴不等同往火葬場，故未列出。"],
       "sources": ["fehd_intro", "fehd_map_xml", "fehd_map_xml_en", "mtr_map_dih", "mtr_map_wts"],
       "verifiedAt": "2026-12-12"
@@ -287,8 +287,8 @@
         { "label": "長洲火葬場", "num": "29815177" },
         { "label": "葵涌火葬場", "num": "26144390" }
       ],
-      "transport": {},
-      "transportStatus": "pending",
+      "transport": { "mtr": ["長洲火葬場不在港鐵網絡內；港鐵葵興站及葵芳站街道圖未有列出葵涌火葬場。請按上方「開啟公共交通路線」查路線。"] },
+      "transportStatus": "unlisted",
       "notes": ["食環署所列長洲紀念花園地址為長洲西灣長洲山頂道西；政府電話簿所列長洲墳場及火葬場辦事處地址為「新界長洲長洲火葬場」，沒有街道名稱。", "葵涌火葬場門牌：政府電話簿及食環署紀念花園資料寫永孝街 13 號，食環署設施位置資料寫永孝街 11-13 號。", "交通：長洲不在港鐵網絡內；港鐵葵興站及葵芳站街道圖都沒有列出葵涌火葬場，故未列港鐵站。"],
       "sources": ["fehd_intro", "fehd_map_xml", "gov_dir_kc", "gov_dir_cc_island", "fehd_garden", "fehd_garden_en", "fehd_booking", "mtr_map_kwh", "mtr_map_kwf"],
       "verifiedAt": "2026-12-12"
