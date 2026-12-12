@@ -8,7 +8,7 @@ const root = new URL('../data/', import.meta.url);
 const load = async (f) => JSON.parse(await readFile(new URL(f, root), 'utf8'));
 const [sources, steps, places] = await Promise.all([load('sources.json'), load('steps.json'), load('places.json')]);
 
-const urls = new Set(Object.values(sources).map((s) => s.url));
+const urls = new Set(Object.values(sources).map((s) => s.url).filter(Boolean));
 const walk = (o) => { if (typeof o === 'string') { (o.match(/https?:\/\/[^\s"'）)]+/g) || []).forEach((u) => urls.add(u)); } else if (o && typeof o === 'object') Object.values(o).forEach(walk); };
 walk(steps); walk(places);
 

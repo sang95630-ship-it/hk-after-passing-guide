@@ -35,7 +35,8 @@
       var s = D.sources[id];
       if (!s) return '<li>來源：待核實</li>';
       var old = daysSince(s.verifiedAt) > 90 ? ' <span class="badge">超過 90 日未核實</span>' : '';
-      return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.org) + '：' + esc(s.title) + '</a>' +
+      var label = esc(s.org) + '：' + esc(s.title);
+      return '<li>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + label + '</a>' : label) +
         '<br><span class="small">核實日期：' + esc(s.verifiedAt) + '</span>' + old + '</li>';
     }).join('');
     return '<div class="sources"><strong>官方參考</strong>' + (verifiedAt ? '（本項核實日期：' + esc(verifiedAt) + '）' : '') + '<ul>' + li + '</ul></div>';
