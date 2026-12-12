@@ -286,5 +286,41 @@
     "title": "立法會文件：政策簡報會（2026-01-27，第 45 段：恩恤假擴展至兄弟姊妹）",
     "url": "https://www.csb.gov.hk/tc_chi/info/files/20260127_PSPanelBriefing_c.pdf",
     "verifiedAt": "2026-12-12"
+  },
+  "swd_cssa_guide": {
+    "org": "社會福利署",
+    "title": "綜合社會保障援助指引（網上版，2026 年 10 月）",
+    "url": "https://www.swd.gov.hk/storage/asset/section/246/tc/CSSAG102026(Chi).pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "swd_ssa_notes": {
+    "org": "社會福利署",
+    "title": "公共福利金計劃申請指引（SWD675A，11/2026）",
+    "url": "https://www.swd.gov.hk/storage/asset/section/105/tc/Online%20SWD675A_SSA%20Guidance%20Notes_Chi.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "twghs_fp_contact": {
+    "org": "東華三院",
+    "title": "萬國、鑽石山、寰宇殯儀館：聯絡我們",
+    "url": "https://funeralservices.tungwahcsd.org/contact",
+    "verifiedAt": "2026-12-12"
+  },
+  "twghs_fp_ifp": {
+    "org": "東華三院",
+    "title": "萬國殯儀館",
+    "url": "https://funeralservices.tungwahcsd.org/international-funeral-parlour",
+    "verifiedAt": "2026-12-12"
+  },
+  "twghs_fp_dh": {
+    "org": "東華三院",
+    "title": "鑽石山殯儀館",
+    "url": "https://funeralservices.tungwahcsd.org/diamond-hill-funeral-parlour",
+    "verifiedAt": "2026-12-12"
+  },
+  "twghs_fp_gfp": {
+    "org": "東華三院",
+    "title": "寰宇殯儀館",
+    "url": "https://funeralservices.tungwahcsd.org/global-funeral-parlour",
+    "verifiedAt": "2026-12-12"
   }
 }
