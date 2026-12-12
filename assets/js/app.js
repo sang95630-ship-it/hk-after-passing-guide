@@ -1,0 +1,327 @@
+/* 身後事通 — vanilla JS, no build step. All data from data/*.json. */
+(function () {
+  'use strict';
+
+  var KEY = { checks: 'hkapg.checks', scenario: 'hkapg.scenario', origin: 'hkapg.origin', custom: 'hkapg.customOrigin', theme: 'hkapg.theme' };
+  var D = { steps: null, places: null, sources: null };
+  var app = document.getElementById('app');
+
+  // ---------- storage (always guarded) ----------
+  function load(k, def) { try { var v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode or quota: ignore */ } }
+
+  // ---------- helpers ----------
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(msg) {
+    var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function copy(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(okMsg || '已複製'); } catch (e) { toast('未能複製，請手動選取'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast(okMsg || '已複製'); }, fallback);
+    else fallback();
+  }
+  function fmtTel(n) { return n.length === 8 ? n.slice(0, 4) + ' ' + n.slice(4) : n; }
+  function daysSince(iso) { var t = Date.parse(iso + 'T00:00:00+08:00'); return isNaN(t) ? 9999 : Math.floor((Date.now() - t) / 864e5); }
+
+  function sourcesHtml(ids, verifiedAt) {
+    if (!ids || !ids.length) return '';
+    var li = ids.map(function (id) {
+      var s = D.sources[id];
+      if (!s) return '<li>來源：待核實</li>';
+      var old = daysSince(s.verifiedAt) > 90 ? ' <span class="badge">超過 90 日未核實</span>' : '';
+      return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.org) + '：' + esc(s.title) + '</a>' +
+        '<br><span class="small">核實日期：' + esc(s.verifiedAt) + '</span>' + old + '</li>';
+    }).join('');
+    return '<div class="sources"><strong>官方參考</strong>' + (verifiedAt ? '（本項核實日期：' + esc(verifiedAt) + '）' : '') + '<ul>' + li + '</ul></div>';
+  }
+  function statusBadge(st) {
+    if (st === 'pending') return '<span class="badge">待核實</span>';
+    if (st === 'partial') return '<span class="badge">部分待核實</span>';
+    return '';
+  }
+
+  // ---------- checklist ----------
+  var checks = load(KEY.checks, {});
+  function allItems() { var a = []; D.steps.phases.forEach(function (p) { p.items.forEach(function (i) { a.push(i); }); }); return a; }
+  function visible(item, sc) { return sc === 'all' || !item.scenarios || item.scenarios.indexOf(sc) !== -1; }
+
+  // ---------- views ----------
+  function viewHome() {
+    var sc = D.steps.meta.scenarios;
+    var total = allItems().length, done = allItems().filter(function (i) { return checks[i.id]; }).length;
+    return '' +
+      '<section class="notice" role="note"><strong>請注意：</strong>本網站資料僅供參考，不構成法律意見，以官方最新公布為準。標示「待核實」的內容未能以官方來源確認。</section>' +
+      '<section class="card"><h1>身後事要辦的事，按時間一步步來</h1>' +
+      '<p>親人離世後，需要辦理的手續不少。這裏按時間把主要步驟列出，每項附官方參考連結，可逐項剔選，進度只會儲存在這部手機。</p>' +
+      '<p class="muted">已完成 ' + done + ' ／ ' + total + ' 項</p>' +
+      '<div class="btn-row"><a class="btn" href="#/steps">開始查看步驟</a><a class="btn secondary" href="#/places">地點及交通</a></div></section>' +
+      '<section><h2>先選擇情況</h2><div class="grid-links">' +
+      sc.map(function (s) { return '<a href="#/steps?s=' + s.id + '"><strong>' + esc(s.label) + '</strong><span>只顯示相關步驟</span></a>'; }).join('') +
+      '<a href="#/more/docs"><strong>文件總清單</strong><span>要預備的證明書及表格</span></a></div></section>' +
+      '<section class="card" style="margin-top:14px"><h2>最重要的三件事</h2><ul>' +
+      '<li>自然死亡須在 <strong>14 日內</strong>辦理死亡登記（不是 24 小時）。</li>' +
+      '<li>星期日及公眾假期只可到<a href="#/place/immd-gro">金鐘生死登記總處</a>辦理（上午 10:00–12:30）。</li>' +
+      '<li>火葬或埋葬必須經由持牌殮葬商承辦。</li></ul>' +
+      '<p class="small muted">來源：入境事務處、食物環境衞生署（詳見各步驟）。</p></section>';
+  }
+
+  function viewSteps(params) {
+    var scId = params.s || load(KEY.scenario, 'all');
+    if (params.s) save(KEY.scenario, scId);
+    var scs = [{ id: 'all', label: '全部' }].concat(D.steps.meta.scenarios);
+    var html = '<h1>步驟時間線</h1><div class="seg" role="group" aria-label="按情況篩選">' +
+      scs.map(function (s) { return '<button type="button" data-sc="' + s.id + '" aria-pressed="' + (s.id === scId) + '">' + esc(s.label) + '</button>'; }).join('') +
+      '</div><div class="btn-row"><button type="button" class="btn secondary" data-act="expand">全部展開</button><button type="button" class="btn secondary" data-act="print">列印</button><button type="button" class="btn secondary" data-act="reset">清除剔選</button></div>' +
+      '<ol class="timeline">';
+    D.steps.phases.forEach(function (p) {
+      var items = p.items.filter(function (i) { return visible(i, scId); });
+      if (!items.length) return;
+      var d = items.filter(function (i) { return checks[i.id]; }).length;
+      html += '<li class="phase" id="phase-' + p.id + '"><div class="phase-head"><h2>' + esc(p.title) + '</h2><span class="phase-window">' + esc(p.window) + '</span></div>' +
+        '<div class="progress" role="progressbar" aria-label="' + esc(p.title) + ' 完成進度" aria-valuemin="0" aria-valuemax="' + items.length + '" aria-valuenow="' + d + '"><span style="width:' + (100 * d / items.length) + '%"></span></div>' +
+        items.map(itemHtml).join('') + '</li>';
+    });
+    return html + '</ol>';
+  }
+
+  function itemHtml(i) {
+    var done = !!checks[i.id];
+    var scLabels = (i.scenarios || []).map(function (id) { var s = D.steps.meta.scenarios.filter(function (x) { return x.id === id; })[0]; return s ? '<span class="tag">' + esc(s.label) + '</span>' : ''; }).join('');
+    return '<div class="item' + (done ? ' done' : '') + '" id="item-' + i.id + '"><div class="item-row">' +
+      '<label class="check"><input type="checkbox" data-check="' + i.id + '"' + (done ? ' checked' : '') + ' aria-label="標示已完成：' + esc(i.title) + '"></label>' +
+      '<details><summary><span class="t">' + esc(i.title) + ' ' + statusBadge(i.status) + '</span></summary><div class="item-body">' +
+      (scLabels ? '<div class="tags">' + scLabels + '</div>' : '') +
+      '<p>' + esc(i.text) + '</p>' +
+      (i.points && i.points.length ? '<ul>' + i.points.map(function (pt) { return '<li>' + esc(pt) + '</li>'; }).join('') + '</ul>' : '') +
+      (i.pendingNote ? '<p class="notice small">待核實：' + esc(i.pendingNote) + '</p>' : '') +
+      sourcesHtml(i.sources, i.verifiedAt) + '</div></details></div></div>';
+  }
+
+  function originQuery() {
+    var id = load(KEY.origin, 'tmh');
+    if (id === 'custom') return load(KEY.custom, '');
+    var o = D.places.origins.filter(function (x) { return x.id === id; })[0];
+    return o ? o.query : '';
+  }
+  function originPicker() {
+    var cur = load(KEY.origin, 'tmh');
+    return '<div class="card"><div class="field"><label for="origin">出發點</label><select id="origin">' +
+      D.places.origins.map(function (o) { return '<option value="' + o.id + '"' + (o.id === cur ? ' selected' : '') + '>' + esc(o.label) + '</option>'; }).join('') +
+      '</select></div><div class="field" id="customWrap"' + (cur === 'custom' ? '' : ' hidden') + '><label for="customOrigin">自選出發點（地址或地點名稱；留空則用目前位置）</label>' +
+      '<input type="text" id="customOrigin" value="' + esc(load(KEY.custom, '')) + '" autocomplete="off"></div></div>';
+  }
+  function dirUrl(dest) {
+    var o = originQuery();
+    return 'https://www.google.com/maps/dir/?api=1' + (o ? '&origin=' + encodeURIComponent(o) : '') + '&destination=' + encodeURIComponent(dest) + '&travelmode=transit';
+  }
+  function mapUrl(q) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
+
+  function viewPlaces() {
+    var html = '<h1>地點及交通</h1>' + originPicker() + '<p class="muted small">' + esc(D.places.notes.bus) + '</p>';
+    D.places.groups.forEach(function (g) {
+      var ps = D.places.places.filter(function (p) { return p.group === g.id; });
+      if (!ps.length) return;
+      html += '<h2>' + esc(g.title) + '</h2><ul class="place-list">' + ps.map(function (p) {
+        return '<li><a href="#/place/' + p.id + '">' + esc(p.name) + '</a></li>';
+      }).join('') + '</ul>';
+    });
+    return html;
+  }
+
+  function viewPlace(id) {
+    var p = D.places.places.filter(function (x) { return x.id === id; })[0];
+    if (!p) return '<p>找不到此地點。</p><a href="#/places">返回地點列表</a>';
+    var t = p.transport || {};
+    var tr = [['港鐵', t.mtr], ['輕鐵', t.lrt], ['巴士', t.bus], ['專線小巴', t.minibus]].filter(function (x) { return x[1] && x[1].length; });
+    var addrPending = p.addrStatus === 'pending';
+    return '<p><a href="#/places">‹ 地點列表</a></p><h1>' + esc(p.name) + '</h1><p class="addr-en" lang="en">' + esc(p.nameEn) + '</p>' +
+      originPicker() +
+      '<div class="btn-row"><a class="btn" id="dirBtn" href="' + esc(dirUrl(p.mapQuery)) + '" target="_blank" rel="noopener">開啟公共交通路線</a>' +
+      '<a class="btn secondary" href="' + esc(mapUrl(p.mapQuery)) + '" target="_blank" rel="noopener">在地圖顯示</a>' +
+      '<button type="button" class="btn secondary" data-copy="' + esc(p.addrZh) + '">複製地址</button></div>' +
+      '<div class="card"><dl class="kv"><dt>地址' + (addrPending ? ' <span class="badge">待核實</span>' : '') + '</dt><dd>' + esc(p.addrZh) + '</dd>' +
+      (p.addrEn ? '<dd class="addr-en" lang="en">' + esc(p.addrEn) + (p.addrEnStatus === 'pending' ? ' <span class="badge">待核實</span>' : '') + '</dd>' : '<dd class="addr-en">英文地址：待核實</dd>') +
+      '<dt>辦公／開放時間</dt>' + p.hours.map(function (h) { return '<dd>' + esc(h) + '</dd>'; }).join('') +
+      (p.phones.length ? '<dt>電話</dt>' + p.phones.map(function (ph) { return '<dd>' + esc(ph.label) + '：<a class="tel" href="tel:+852' + ph.num + '">' + fmtTel(ph.num) + '</a></dd>'; }).join('') : '') +
+      '</dl></div>' +
+      '<div class="card"><h2>主要交通方法 ' + (p.transportStatus === 'pending' ? '<span class="badge">待核實</span>' : '') + '</h2>' +
+      (tr.length ? '<dl class="kv">' + tr.map(function (x) { return '<dt>' + x[0] + '</dt>' + x[1].map(function (v) { return '<dd>' + esc(v) + '</dd>'; }).join(''); }).join('') + '</dl>' : '<p>請使用上方地圖路線。</p>') +
+      '<dl class="kv"><dt>的士</dt><dd class="muted small">' + esc(D.places.notes.taxi) + ' <a href="' + esc(D.sources.td_taxi.url) + '" target="_blank" rel="noopener">運輸署的士收費</a></dd></dl>' +
+      '<p class="small muted">交通資料核實日期：' + esc(p.verifiedAt) + '。路線及班次或有更改，請以「開啟公共交通路線」作後備。</p></div>' +
+      (p.notes && p.notes.length ? '<div class="card"><h2>備註</h2><ul>' + p.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '<div class="card">' + sourcesHtml(p.sources, p.verifiedAt) + '</div>';
+  }
+
+  // ---------- search ----------
+  var index = null;
+  function buildIndex() {
+    index = [];
+    D.steps.phases.forEach(function (p) { p.items.forEach(function (i) {
+      index.push({ kind: '步驟・' + p.title, title: i.title, text: [i.text].concat(i.points || []).join(' '), href: '#/steps?open=' + i.id });
+    }); });
+    D.steps.faq.forEach(function (f, n) { index.push({ kind: '常見問題', title: f.q, text: f.a, href: '#/more/faq?open=' + n }); });
+    D.steps.documents.forEach(function (d) { index.push({ kind: '文件', title: d.name + (d.form ? '（' + d.form + '）' : ''), text: d.issuer, href: '#/more/docs' }); });
+    D.places.places.forEach(function (p) { index.push({ kind: '地點', title: p.name, text: [p.addrZh, p.addrEn, p.nameEn].concat(p.hours, p.notes || []).join(' '), href: '#/place/' + p.id }); });
+    D.steps.templates.forEach(function (t) { index.push({ kind: '範本', title: t.title, text: t.body, href: '#/more/templates' }); });
+  }
+  function hl(s, q) { var e = esc(s); if (!q) return e; var i = s.toLowerCase().indexOf(q.toLowerCase()); if (i < 0) return e.length > 120 ? e.slice(0, 120) + '…' : e;
+    var a = Math.max(0, i - 40); var part = s.slice(a, i + q.length + 80); var j = part.toLowerCase().indexOf(q.toLowerCase());
+    return (a > 0 ? '…' : '') + esc(part.slice(0, j)) + '<mark>' + esc(part.slice(j, j + q.length)) + '</mark>' + esc(part.slice(j + q.length)) + '…'; }
+  function runSearch(q) {
+    var box = document.getElementById('results'); if (!box) return;
+    q = q.trim(); if (!q) { box.innerHTML = '<p class="muted">輸入字詞，例如「死亡證」、「龕位」、「星期日」、「強積金」。</p>'; return; }
+    if (!index) buildIndex();
+    var terms = q.split(/\s+/);
+    var hits = index.filter(function (r) { var hay = (r.title + ' ' + r.text).toLowerCase(); return terms.every(function (t) { return hay.indexOf(t.toLowerCase()) !== -1; }); });
+    box.innerHTML = hits.length ? '<p class="muted small">找到 ' + hits.length + ' 項</p>' + hits.map(function (r) {
+      return '<a class="result" href="' + r.href + '"><span class="k">' + esc(r.kind) + '</span><br><strong>' + hl(r.title, terms[0]) + '</strong><br><span class="small">' + hl(r.text, terms[0]) + '</span></a>';
+    }).join('') : '<p>找不到相關內容。可嘗試其他字詞。</p>';
+  }
+  function viewSearch(params) {
+    return '<h1>站內搜尋</h1><div class="field"><label for="q">搜尋字詞</label><input type="search" id="q" value="' + esc(params.q || '') + '" enterkeyhint="search" autocomplete="off"></div><div id="results"></div>';
+  }
+
+  // ---------- more ----------
+  function viewMore(sub, params) {
+    if (sub === 'faq') {
+      return '<p><a href="#/more">‹ 更多</a></p><h1>常見問題</h1>' + D.steps.faq.map(function (f, n) {
+        return '<div class="item"><details' + (String(params.open) === String(n) ? ' open' : '') + ' id="faq-' + n + '" style="padding-left:14px"><summary>' + esc(f.q) + '</summary><div class="item-body"><p>' + esc(f.a) + '</p>' + sourcesHtml(f.sources, f.verifiedAt) + '</div></details></div>';
+      }).join('');
+    }
+    if (sub === 'docs') {
+      return '<p><a href="#/more">‹ 更多</a></p><h1>文件總清單</h1><p class="muted">視乎情況，不一定全部需要。建議把正本與副本分開存放，並多預備幾份死亡證核證副本。</p>' +
+        '<div class="card" style="overflow-x:auto"><table class="docs"><thead><tr><th scope="col">文件</th><th scope="col">表格</th><th scope="col">簽發／辦理</th></tr></thead><tbody>' +
+        D.steps.documents.map(function (d) { return '<tr><td>' + esc(d.name) + '</td><td>' + esc(d.form || '—') + '</td><td>' + esc(d.issuer) + '</td></tr>'; }).join('') +
+        '</tbody></table></div>' + '<div class="card">' + sourcesHtml(['fehd_booklet', 'immd_reg', 'immd_rop35a', 'jud_probate', 'gb_step1']) + '</div>';
+    }
+    if (sub === 'templates') {
+      return '<p><a href="#/more">‹ 更多</a></p><h1>通知信範本</h1><p class="muted">［ ］內為需要填寫的資料。範本只作參考，各機構或有指定表格，請先向有關機構查詢。本網站不會儲存你填寫的內容。</p>' +
+        D.steps.templates.map(function (t, n) {
+          return '<div class="card"><h2>' + esc(t.title) + '</h2><pre class="tpl" id="tpl-' + n + '">' + esc(t.body) + '</pre><div class="btn-row"><button type="button" class="btn" data-copytpl="' + n + '">複製範本</button></div></div>';
+        }).join('');
+    }
+    if (sub === 'sources') {
+      var keys = Object.keys(D.sources);
+      return '<p><a href="#/more">‹ 更多</a></p><h1>資料來源</h1><p class="muted">本網站所有內容均參考以下官方頁面整理。如發現資料過時，請以官方最新公布為準。</p><div class="card">' + sourcesHtml(keys) + '</div>';
+    }
+    if (sub === 'about') {
+      return '<p><a href="#/more">‹ 更多</a></p><h1>關於本網站</h1><div class="card">' +
+        '<p>「身後事通」（香港身後事辦理指南）整理香港親人離世後的主要手續，供家屬在醫院或殯儀館等場合於手機快速查閱。</p>' +
+        '<p><strong>資料僅供參考，不構成法律意見，以官方最新公布為準。</strong>每項內容均附官方來源及核實日期；未能核實的內容標示「待核實」。</p>' +
+        '<p>私隱：本網站不設登入、不收集或上傳任何個人資料。清單進度、出發點及顯示設定只儲存在你裝置的瀏覽器內（localStorage），可隨時在「步驟」頁清除。</p>' +
+        '<p>離線使用：首次開啟後，網站內容會儲存在裝置，訊號不佳時仍可閱讀；外部官方連結及地圖則需要網絡。</p></div>';
+    }
+    return '<h1>更多</h1><div class="grid-links">' +
+      '<a href="#/more/faq"><strong>常見問題</strong><span>時限、費用、龕位</span></a>' +
+      '<a href="#/more/docs"><strong>文件總清單</strong><span>證明書及表格</span></a>' +
+      '<a href="#/more/templates"><strong>通知信範本</strong><span>銀行、保險公司</span></a>' +
+      '<a href="#/more/sources"><strong>資料來源</strong><span>官方連結及核實日期</span></a>' +
+      '<a href="#/more/about"><strong>關於及私隱</strong><span>免責聲明</span></a>' +
+      '<a href="#/steps"><strong>步驟時間線</strong><span>可勾選清單</span></a></div>' +
+      '<div class="card" style="margin-top:14px"><h2>需要傾訴</h2><p>社會福利署熱線：<a class="tel" href="tel:+85223432255">2343 2255</a></p>' + sourcesHtml(['swd_home']) + '</div>';
+  }
+
+  // ---------- router ----------
+  function parse() {
+    var h = location.hash.replace(/^#/, '') || '/';
+    var qi = h.indexOf('?'), path = qi >= 0 ? h.slice(0, qi) : h, params = {};
+    if (qi >= 0) h.slice(qi + 1).split('&').forEach(function (kv) { var p = kv.split('='); params[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ''); });
+    return { parts: path.split('/').filter(Boolean), params: params };
+  }
+  function render() {
+    var r = parse(), a = r.parts[0] || 'home', html, tab = a;
+    if (a === 'home') html = viewHome();
+    else if (a === 'steps') html = viewSteps(r.params);
+    else if (a === 'places') html = viewPlaces();
+    else if (a === 'place') { html = viewPlace(r.parts[1]); tab = 'places'; }
+    else if (a === 'search') html = viewSearch(r.params);
+    else if (a === 'more') html = viewMore(r.parts[1], r.params);
+    else html = viewHome();
+    app.innerHTML = html;
+    document.querySelectorAll('.tabbar a').forEach(function (el) { if (el.dataset.tab === tab) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
+    var titles = { home: '首頁', steps: '步驟', places: '地點', search: '搜尋', more: '更多' };
+    document.title = (titles[tab] ? titles[tab] + '｜' : '') + '身後事通｜香港身後事辦理指南';
+    if (a === 'search') { var q = document.getElementById('q'); runSearch(q.value); }
+    if (r.params.open) {
+      var el = document.getElementById('item-' + r.params.open) || document.getElementById('faq-' + r.params.open);
+      if (el) { var det = el.tagName === 'DETAILS' ? el : el.querySelector('details'); if (det) det.open = true; el.scrollIntoView({ block: 'center' }); }
+    } else window.scrollTo(0, 0);
+  }
+
+  // ---------- events (delegated) ----------
+  app.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.dataset.check) {
+      if (t.checked) checks[t.dataset.check] = new Date().toISOString().slice(0, 10); else delete checks[t.dataset.check];
+      save(KEY.checks, checks);
+      var it = document.getElementById('item-' + t.dataset.check); if (it) it.classList.toggle('done', t.checked);
+      updateProgress();
+    } else if (t.id === 'origin') {
+      save(KEY.origin, t.value);
+      var w = document.getElementById('customWrap'); if (w) w.hidden = t.value !== 'custom';
+      refreshDir();
+    }
+  });
+  app.addEventListener('input', function (e) {
+    if (e.target.id === 'q') runSearch(e.target.value);
+    if (e.target.id === 'customOrigin') { save(KEY.custom, e.target.value); refreshDir(); }
+  });
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.sc) { save(KEY.scenario, b.dataset.sc); location.hash = '#/steps'; render(); }
+    else if (b.dataset.copy) copy(b.dataset.copy, '已複製地址');
+    else if (b.dataset.copytpl) copy(D.steps.templates[+b.dataset.copytpl].body, '已複製範本');
+    else if (b.dataset.act === 'expand') { var ds = app.querySelectorAll('details'), open = !ds[0] || !ds[0].open; ds.forEach(function (d) { d.open = open; }); b.textContent = open ? '全部收起' : '全部展開'; }
+    else if (b.dataset.act === 'print') window.print();
+    else if (b.dataset.act === 'reset') { if (window.confirm('確定清除所有剔選？')) { checks = {}; save(KEY.checks, checks); render(); toast('已清除'); } }
+  });
+  function refreshDir() {
+    var r = parse(); if (r.parts[0] !== 'place') return;
+    var p = D.places.places.filter(function (x) { return x.id === r.parts[1]; })[0];
+    var a = document.getElementById('dirBtn'); if (p && a) a.href = dirUrl(p.mapQuery);
+  }
+  function updateProgress() {
+    var sc = load(KEY.scenario, 'all');
+    D.steps.phases.forEach(function (p) {
+      var el = document.getElementById('phase-' + p.id); if (!el) return;
+      var items = p.items.filter(function (i) { return visible(i, sc); }), d = items.filter(function (i) { return checks[i.id]; }).length;
+      var bar = el.querySelector('.progress'); bar.setAttribute('aria-valuenow', d); bar.firstChild.style.width = (100 * d / items.length) + '%';
+    });
+  }
+
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var data = { title: document.title, text: '香港身後事辦理指南（資料僅供參考，以官方公布為準）', url: location.href };
+    if (navigator.share) navigator.share(data).catch(function () {});
+    else copy(location.href, '已複製連結');
+  });
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var root = document.documentElement, cur = root.dataset.theme;
+    var sysDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = (cur ? cur === 'dark' : sysDark) ? 'light' : 'dark';
+    root.dataset.theme = next; save(KEY.theme, next); toast(next === 'dark' ? '深色模式' : '淺色模式');
+  });
+  var printOpen = [];
+  window.addEventListener('beforeprint', function () { printOpen = []; app.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; printOpen.push(d); }); });
+  window.addEventListener('afterprint', function () { printOpen.forEach(function (d) { d.open = false; }); });
+
+  // ---------- boot ----------
+  function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
+  Promise.all([getJSON('data/steps.json'), getJSON('data/places.json'), getJSON('data/sources.json')]).then(function (res) {
+    D.steps = res[0]; D.places = res[1]; D.sources = res[2];
+    document.getElementById('lastVerified').textContent = D.steps.meta.lastVerified;
+    window.addEventListener('hashchange', render);
+    render();
+  }).catch(function () {
+    app.innerHTML = '<div class="notice">未能載入資料。請檢查網絡後重新整理；如曾開啟過本網站，離線版本應可使用。</div>';
+  });
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+})();

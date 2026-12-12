@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+// Check every URL in data/*.json returns HTTP 200, and list sources/items not verified for over 90 days.
+// Usage: node scripts/check-links.mjs [--days=90]
+import { readFile } from 'node:fs/promises';
+
+const DAYS = Number((process.argv.find((a) => a.startsWith('--days=')) || '--days=90').split('=')[1]);
+const root = new URL('../data/', import.meta.url);
+const load = async (f) => JSON.parse(await readFile(new URL(f, root), 'utf8'));
+const [sources, steps, places] = await Promise.all([load('sources.json'), load('steps.json'), load('places.json')]);
+
+const urls = new Set(Object.values(sources).map((s) => s.url));
+const walk = (o) => { if (typeof o === 'string') { (o.match(/https?:\/\/[^\s"'）)]+/g) || []).forEach((u) => urls.add(u)); } else if (o && typeof o === 'object') Object.values(o).forEach(walk); };
+walk(steps); walk(places);
+
+async function check(url) {
+  const opts = { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (link-check; hk-after-passing-guide)' }, signal: AbortSignal.timeout(30000) };
+  // HEAD first; some servers mishandle HEAD (or loop without cookies), so retry with GET.
+  try {
+    const r = await fetch(url, { ...opts, method: 'HEAD' });
+    if (r.status === 200) return 200;
+  } catch { /* fall through to GET */ }
+  try {
+    const r = await fetch(url, { ...opts, method: 'GET', signal: AbortSignal.timeout(30000) });
+    return r.status;
+  } catch (e) { return 'ERR ' + (e.cause?.code || e.name); }
+}
+
+const results = [];
+const list = [...urls];
+for (let i = 0; i < list.length; i += 6) {
+  const batch = list.slice(i, i + 6);
+  results.push(...await Promise.all(batch.map(async (u) => ({ url: u, status: await check(u) }))));
+}
+const bad = results.filter((r) => r.status !== 200);
+console.log(`Checked ${results.length} URLs: ${results.length - bad.length} OK, ${bad.length} not 200`);
+bad.forEach((r) => console.log(`  [${r.status}] ${r.url}`));
+
+const now = Date.now();
+const age = (d) => Math.floor((now - Date.parse(d + 'T00:00:00+08:00')) / 864e5);
+const stale = [];
+for (const [id, s] of Object.entries(sources)) if (age(s.verifiedAt) > DAYS) stale.push(`source ${id} (${s.verifiedAt})`);
+for (const p of steps.phases) for (const it of p.items) if (age(it.verifiedAt) > DAYS) stale.push(`step ${it.id} (${it.verifiedAt})`);
+for (const p of places.places) if (age(p.verifiedAt) > DAYS) stale.push(`place ${p.id} (${p.verifiedAt})`);
+console.log(`\nNot verified for over ${DAYS} days: ${stale.length}`);
+stale.forEach((s) => console.log('  ' + s));
+
+const pending = [];
+for (const p of steps.phases) for (const it of p.items) if (it.status && it.status !== 'verified') pending.push(`step ${it.id}: ${it.pendingNote || it.status}`);
+for (const p of places.places) {
+  if (p.addrStatus === 'pending') pending.push(`place ${p.id}: 地址待核實`);
+  if (p.addrEnStatus === 'pending' || !p.addrEn) pending.push(`place ${p.id}: 英文地址待核實`);
+  if (p.transportStatus === 'pending') pending.push(`place ${p.id}: 交通待核實`);
+}
+console.log(`\nPending verification (待核實): ${pending.length}`);
+pending.forEach((s) => console.log('  ' + s));
+
+process.exitCode = bad.length ? 1 : 0;
