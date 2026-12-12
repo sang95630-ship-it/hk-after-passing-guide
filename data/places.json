@@ -45,10 +45,10 @@
       },
       "transportStatus": "verified",
       "notes": [
-        "醫管局資料顯示死亡文件辦事處屬醫療信息及病案管理部，位於康復大樓；確實位置請到場時向詢問處確認（待核實）。",
+        "死亡文件辦事處位於屯門醫院康復大樓三樓（醫療信息及病案管理部）。",
         "殮房收費：首 28 日免費，第 29 日起每日 200 元，第 36 日起每日 550 元。"
       ],
-      "sources": ["tmh_contact", "tmh_reach", "tmh_mortuary", "tmh_home_en", "ha_tmh_details"],
+      "sources": ["tmh_contact", "tmh_reach", "tmh_mortuary", "tmh_waiver_form", "tmh_home_en", "ha_tmh_details"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -289,8 +289,8 @@
       ],
       "transport": {},
       "transportStatus": "pending",
-      "notes": ["食環署所列長洲紀念花園地址為長洲西灣長洲山頂道西；政府電話簿所列長洲墳場及火葬場辦事處地址為「新界長洲長洲火葬場」，沒有街道名稱。", "葵涌火葬場門牌：政府電話簿及食環署紀念花園資料寫永孝街 13 號，食環署設施位置資料寫永孝街 11-13 號。"],
-      "sources": ["fehd_intro", "fehd_map_xml", "gov_dir_kc", "gov_dir_cc_island", "fehd_garden", "fehd_garden_en", "fehd_booking"],
+      "notes": ["食環署所列長洲紀念花園地址為長洲西灣長洲山頂道西；政府電話簿所列長洲墳場及火葬場辦事處地址為「新界長洲長洲火葬場」，沒有街道名稱。", "葵涌火葬場門牌：政府電話簿及食環署紀念花園資料寫永孝街 13 號，食環署設施位置資料寫永孝街 11-13 號。", "交通：長洲不在港鐵網絡內；港鐵葵興站及葵芳站街道圖都沒有列出葵涌火葬場，故未列港鐵站。"],
+      "sources": ["fehd_intro", "fehd_map_xml", "gov_dir_kc", "gov_dir_cc_island", "fehd_garden", "fehd_garden_en", "fehd_booking", "mtr_map_kwh", "mtr_map_kwf"],
       "verifiedAt": "2026-12-12"
     },
     {

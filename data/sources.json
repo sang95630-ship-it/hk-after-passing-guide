@@ -496,5 +496,29 @@
     "title": "聯絡我們（牌照資料熱線 2804 2600）",
     "url": "https://www.td.gov.hk/tc/contact_us/index.html",
     "verifiedAt": "2026-12-12"
+  },
+  "hkab_deceased": {
+    "org": "香港銀行公會",
+    "title": "認識不動賬戶及已故客戶賬戶（單張，2022）",
+    "url": "https://www.hkab.org.hk/files/page/smart-consumer/1/Dormant_Account_Leaflet_(Chinese)_2022-1675915248.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "tmh_waiver_form": {
+    "org": "醫院管理局",
+    "title": "屯門醫院：殮房服務收費豁免申請表（特別過渡安排，列明死亡文件辦事處地址）",
+    "url": "https://www3.ha.org.hk/tmh/doc/Application%20Form%20of%20Fee%20Waiver%20for%20Mortuary%20Special%20Transitional%20Arrangement.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "mtr_map_kwh": {
+    "org": "港鐵",
+    "title": "葵興站街道圖（PDF）",
+    "url": "https://www.mtr.com.hk/archive/ch/services/maps/kwh.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "mtr_map_kwf": {
+    "org": "港鐵",
+    "title": "葵芳站街道圖（PDF）",
+    "url": "https://www.mtr.com.hk/archive/ch/services/maps/kwf.pdf",
+    "verifiedAt": "2026-12-12"
   }
 }
