@@ -322,5 +322,83 @@
     "title": "寰宇殯儀館",
     "url": "https://funeralservices.tungwahcsd.org/global-funeral-parlour",
     "verifiedAt": "2026-12-12"
+  },
+  "tmh_home_en": {
+    "org": "醫院管理局",
+    "title": "Tuen Mun Hospital（英文主頁：地址）",
+    "url": "https://www3.ha.org.hk/tmh/en/",
+    "verifiedAt": "2026-12-12"
+  },
+  "ha_tmh_details": {
+    "org": "醫院管理局",
+    "title": "屯門醫院：地址及聯絡資料",
+    "url": "https://www.ha.org.hk/visitor/ha_hosp_details.asp?Content_ID=100173&Lang=CHIB5",
+    "verifiedAt": "2026-12-12"
+  },
+  "tmh_release": {
+    "org": "醫院管理局",
+    "title": "屯門醫院：發放病人資料（醫療報告及記錄）",
+    "url": "https://www3.ha.org.hk/tmh/ch/patients_visitors/01_07.asp",
+    "verifiedAt": "2026-12-12"
+  },
+  "tmh_deceased_form": {
+    "org": "醫院管理局",
+    "title": "屯門醫院：親屬申請死者的醫療報告／醫療記錄／資料表格（2026 年 1 月）",
+    "url": "https://www3.ha.org.hk/tmh/ch/patients_visitors/records/202601/TMH_0615-T-02.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "jud_contact": {
+    "org": "司法機構",
+    "title": "聯絡方法（各法院及登記處地址）",
+    "url": "https://www.judiciary.hk/zh/about_us/contactus.html",
+    "verifiedAt": "2026-12-12"
+  },
+  "archsd_ccn": {
+    "org": "建築署",
+    "title": "年報 2024 項目介紹：哥連臣角新廈靈灰安置所",
+    "url": "https://www.archsd.gov.hk/archsd/html/report2024/tc/case-study/7.html",
+    "verifiedAt": "2026-12-12"
+  },
+  "archsd_ccn_en": {
+    "org": "Architectural Services Department",
+    "title": "Annual Report 2024 case study: Cape Collinson-San Ha Columbarium",
+    "url": "https://www.archsd.gov.hk/archsd/html/report2024/en/case-study/7.html",
+    "verifiedAt": "2026-12-12"
+  },
+  "gov_dir_whs_en": {
+    "org": "Government Telephone Directory",
+    "title": "Office of Crematoria - Wo Hop Shek Crematorium",
+    "url": "https://tel.directory.gov.hk/0270000181_ENG.html",
+    "verifiedAt": "2026-12-12"
+  },
+  "gov_dir_fs": {
+    "org": "政府電話簿",
+    "title": "火葬場辦事處 - 富山火葬場",
+    "url": "https://tel.directory.gov.hk/0270000180_CHI.html",
+    "verifiedAt": "2026-12-12"
+  },
+  "gov_dir_fs_en": {
+    "org": "Government Telephone Directory",
+    "title": "Office of Crematoria - Fu Shan Crematorium",
+    "url": "https://tel.directory.gov.hk/0270000180_ENG.html",
+    "verifiedAt": "2026-12-12"
+  },
+  "gov_dir_kc": {
+    "org": "政府電話簿",
+    "title": "火葬場辦事處 - 葵涌火葬場",
+    "url": "https://tel.directory.gov.hk/0270000179_CHI.html",
+    "verifiedAt": "2026-12-12"
+  },
+  "gov_dir_cc_island": {
+    "org": "政府電話簿",
+    "title": "墳場辦事處 - 長洲墳場及火葬場",
+    "url": "https://tel.directory.gov.hk/0270000333_CHI.html",
+    "verifiedAt": "2026-12-12"
+  },
+  "fehd_lfp_en": {
+    "org": "Food and Environmental Hygiene Department",
+    "title": "List of Licensed Funeral Parlours (PDF)",
+    "url": "https://www.fehd.gov.hk/english/cc/lfp.pdf",
+    "verifiedAt": "2026-12-12"
   }
 }

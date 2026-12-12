@@ -29,7 +29,7 @@
       "nameEn": "Tuen Mun Hospital",
       "addrZh": "新界屯門青松觀路廿三號",
       "addrEn": "23 Tsing Chung Koon Road, Tuen Mun, N.T.",
-      "addrEnStatus": "pending",
+      "addrEnStatus": "verified",
       "mapQuery": "屯門醫院",
       "hours": ["死亡文件辦事處：星期一至五 上午九時至下午一時、下午二時至五時", "星期六、日及公眾假期休息"],
       "phones": [
@@ -46,10 +46,9 @@
       "transportStatus": "verified",
       "notes": [
         "醫管局資料顯示死亡文件辦事處屬醫療信息及病案管理部，位於康復大樓；確實位置請到場時向詢問處確認（待核實）。",
-        "殮房收費：首 28 日免費，第 29 日起每日 200 元，第 36 日起每日 550 元。",
-        "英文地址按醫管局文件寫法整理，待核實。"
+        "殮房收費：首 28 日免費，第 29 日起每日 200 元，第 36 日起每日 550 元。"
       ],
-      "sources": ["tmh_contact", "tmh_reach", "tmh_mortuary"],
+      "sources": ["tmh_contact", "tmh_reach", "tmh_mortuary", "tmh_home_en", "ha_tmh_details"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -167,8 +166,8 @@
       "name": "紅磡暢行道一帶殯儀館（寰宇、萬國、世界）",
       "nameEn": "Funeral parlours on Cheong Hang Road, Hung Hom",
       "addrZh": "寰宇殯儀館：九龍紅磡暢行道 6 號 A 座及 B 座；萬國殯儀館：九龍紅磡暢行道 8 號；世界殯儀館：九龍紅磡暢行道 10-10A 號全層",
-      "addrEn": "",
-      "addrEnStatus": "pending",
+      "addrEn": "Global Funeral Parlour: 6 Cheong Hang Road, Hung Hom, Kowloon; International Funeral Parlour: 8 Cheong Hang Road, Hung Hom, Kowloon; Universal Funeral Parlour: All, 10-10A Cheong Hang Road, Hung Hom, Kowloon",
+      "addrEnStatus": "verified",
       "mapQuery": "九龍紅磡暢行道8號",
       "hours": ["萬國殯儀館辦事處：星期一至日 上午 8:00–晚上 9:30（假日照常開放）", "寰宇殯儀館辦事處：星期一至日 上午 8:00–晚上 7:00（假日照常開放）", "萬國、寰宇的禮堂可按需要每日 24 小時開放", "世界殯儀館：開放時間待核實"],
       "phones": [
@@ -178,7 +177,7 @@
       "transport": { "mtr": ["鄰近港鐵站：紅磡站（未經官方核實，請以地圖確認）"] },
       "transportStatus": "pending",
       "notes": ["地址來自食環署持牌殯儀館處所名單；萬國及寰宇的電話及時間來自東華三院殯儀館網站。", "萬國及寰宇殯儀館均由東華三院營運；寰宇殯儀館須提供收費不超過綜援殮葬費津貼額的基本殯葬服務。", "世界殯儀館的電話未能在官方或該館網站核實，故不列出（待核實）。"],
-      "sources": ["fehd_lfp", "twghs_fp_contact", "twghs_fp_ifp", "twghs_fp_gfp"],
+      "sources": ["fehd_lfp", "fehd_lfp_en", "twghs_fp_contact", "twghs_fp_ifp", "twghs_fp_gfp"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -187,8 +186,8 @@
       "name": "東華三院鑽石山殯儀館",
       "nameEn": "TWGHs Diamond Hill Funeral Parlour",
       "addrZh": "九龍鑽石山蒲崗村道 181 號",
-      "addrEn": "",
-      "addrEnStatus": "pending",
+      "addrEn": "181 Po Kong Village Road, Diamond Hill, Kowloon",
+      "addrEnStatus": "verified",
       "mapQuery": "東華三院鑽石山殯儀館",
       "hours": ["辦事處：星期一至日 上午 8:00–下午 5:00（假日照常開放）", "禮堂可按需要每日 24 小時開放"],
       "phones": [{ "label": "鑽石山殯儀館", "num": "23260121" }],
@@ -197,8 +196,8 @@
         "mtr": ["鄰近港鐵站：鑽石山站（未經官方核實，請以地圖確認）"]
       },
       "transportStatus": "pending",
-      "notes": ["地址來自食環署持牌殯儀館處所名單（2 樓部份、3 樓至 4 樓和天台）；電話、時間及穿梭巴士資料來自東華三院殯儀館網站。"],
-      "sources": ["fehd_lfp", "twghs_fp_contact", "twghs_fp_dh"],
+      "notes": ["地址來自食環署持牌殯儀館處所名單；電話、時間及穿梭巴士資料來自東華三院殯儀館網站。", "持牌樓層：中文名單列「2 樓（部份）、3 樓至 4 樓和天台」，英文名單另列地下至 1 樓（G/F-1/F），兩者不一致。"],
+      "sources": ["fehd_lfp", "fehd_lfp_en", "twghs_fp_contact", "twghs_fp_dh"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -241,15 +240,15 @@
       "name": "和合石火葬場",
       "nameEn": "Wo Hop Shek Crematorium",
       "addrZh": "新界粉嶺和合石橋頭路",
-      "addrEn": "",
-      "addrEnStatus": "pending",
+      "addrEn": "Kiu Tau Road, Wo Hop Shek, Fanling, New Territories",
+      "addrEnStatus": "verified",
       "mapQuery": "和合石火葬場",
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "火葬場", "num": "26755200" }],
       "transport": { "mtr": ["鄰近港鐵站：粉嶺站，再轉其他交通（未經官方核實，請以地圖確認）"] },
       "transportStatus": "pending",
-      "notes": [],
-      "sources": ["fehd_intro", "gov_dir_whs"],
+      "notes": ["政府電話簿所列地址沒有門牌號碼。"],
+      "sources": ["fehd_intro", "gov_dir_whs", "gov_dir_whs_en"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -257,15 +256,15 @@
       "group": "crematorium",
       "name": "富山火葬場",
       "nameEn": "Fu Shan Crematorium",
-      "addrZh": "新界沙田大圍下城門道",
-      "addrEn": "Lower Shing Mun Road, Tai Wai, Sha Tin, N.T.",
+      "addrZh": "新界大圍下城門道富山火葬場地下",
+      "addrEn": "G/F, Fu Shan Crematorium, Lower Shing Mun Road, Tai Wai, New Territories",
       "mapQuery": "富山火葬場",
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "火葬場", "num": "26995090" }],
       "transport": { "mtr": ["鄰近港鐵站：大圍站（未經官方核實，請以地圖確認）"] },
       "transportStatus": "pending",
-      "notes": ["地址為食環署所列富山紀念花園地址（同一場地）。"],
-      "sources": ["fehd_intro", "fehd_garden", "fehd_garden_en"],
+      "notes": ["地址按政府電話簿所列火葬場辦事處地址；食環署所列富山紀念花園（同一場地）地址為新界沙田大圍下城門道。"],
+      "sources": ["fehd_intro", "gov_dir_fs", "gov_dir_fs_en", "fehd_garden", "fehd_garden_en"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -273,9 +272,9 @@
       "group": "crematorium",
       "name": "長洲火葬場／葵涌火葬場（暫停）",
       "nameEn": "Cheung Chau Crematorium / Kwai Chung Crematorium (suspended)",
-      "addrZh": "長洲：長洲西灣長洲山頂道西（食環署所列長洲紀念花園地址）；葵涌：新界葵涌永孝街 13 號（食環署所列葵涌紀念花園地址）",
-      "addrEn": "Cheung Chau Peak Road West, Sai Wan, Cheung Chau; 13 Wing Hau Street, Kwai Chung, N.T.",
-      "addrStatus": "pending",
+      "addrZh": "長洲：新界長洲長洲火葬場（政府電話簿）；葵涌：新界葵涌永孝街 13 號",
+      "addrEn": "Cheung Chau Crematorium, Cheung Chau, New Territories; 13 Wing Hau Street, Kwai Chung, New Territories",
+      "addrStatus": "verified",
       "mapQuery": "長洲火葬場",
       "hours": ["長洲：上午 8:30 至下午 5:30", "葵涌火葬場自 2024 年 8 月 14 日起暫停火化服務，預期 2028 年第一季恢復；同址靈灰安置所、紀念花園及骨灰暫存服務照常"],
       "phones": [
@@ -284,8 +283,8 @@
       ],
       "transport": {},
       "transportStatus": "pending",
-      "notes": [],
-      "sources": ["fehd_intro", "fehd_garden", "fehd_garden_en", "fehd_booking"],
+      "notes": ["食環署所列長洲紀念花園地址為長洲西灣長洲山頂道西；政府電話簿所列長洲墳場及火葬場辦事處地址為「新界長洲長洲火葬場」，沒有街道名稱。", "葵涌火葬場地址與食環署所列葵涌紀念花園地址相同。"],
+      "sources": ["fehd_intro", "gov_dir_kc", "gov_dir_cc_island", "fehd_garden", "fehd_garden_en", "fehd_booking"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -316,17 +315,17 @@
       "group": "columbarium",
       "name": "哥連臣角新廈靈灰安置所（柴灣）",
       "nameEn": "Cape Collinson-San Ha Columbarium",
-      "addrZh": "香港柴灣哥連臣角道 59 號",
-      "addrEn": "",
-      "addrStatus": "pending",
-      "addrEnStatus": "pending",
+      "addrZh": "香港柴灣歌連臣角道 59 號",
+      "addrEn": "59 Cape Collinson Road, Chai Wan, Hong Kong",
+      "addrStatus": "verified",
+      "addrEnStatus": "verified",
       "mapQuery": "哥連臣角新廈靈灰安置所",
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "安置所", "num": "28176162" }],
       "transport": { "mtr": ["鄰近港鐵站：柴灣站，再轉其他交通（未經官方核實，請以地圖確認）"] },
       "transportStatus": "pending",
-      "notes": ["門牌地址見於建築署項目介紹（搜尋結果），未在食環署頁面直接核實。"],
-      "sources": ["fehd_intro", "fehd_niche_monthly"],
+      "notes": ["地址按建築署 2024 年報項目介紹所列；建築署寫作「歌連臣角道」，食環署設施名稱寫作「哥連臣角」，指同一地方。", "建築署資料顯示，有蓋自動扶手電梯及樓梯連接山上的歌連臣角道與山下的柴灣新廈街。"],
+      "sources": ["fehd_intro", "fehd_niche_monthly", "archsd_ccn", "archsd_ccn_en"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -391,8 +390,8 @@
       "phones": [{ "label": "死因裁判法庭", "num": "39166204" }],
       "transport": { "mtr": ["鄰近港鐵站：南昌站／深水埗站（未經官方核實，請以地圖確認）"] },
       "transportStatus": "pending",
-      "notes": ["中文地址按英文官方地址對譯，待核實。"],
-      "sources": ["jud_coroner"],
+      "notes": ["中文地址按司法機構「聯絡方法」頁面所列。"],
+      "sources": ["jud_coroner", "jud_contact"],
       "verifiedAt": "2026-12-12"
     }
   ]
