@@ -338,10 +338,45 @@
     });
   }
 
+  // ---------- share sheet with QR code ----------
+  var qrLib = null;
+  function loadQr() {
+    if (qrLib) return qrLib;
+    qrLib = new Promise(function (ok, fail) {
+      var sc = document.createElement('script'); sc.src = 'assets/js/qrcode.min.js';
+      sc.onload = function () { window.qrcode ? ok(window.qrcode) : fail(); };
+      sc.onerror = function () { qrLib = null; fail(); };
+      document.head.appendChild(sc);
+    });
+    return qrLib;
+  }
+  function qrSvg(qrcode, text) {
+    var q = qrcode(0, 'M'); q.addData(text); q.make();
+    var n = q.getModuleCount(), m = 4, d = '';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z';
+    var size = n + 2 * m;
+    return '<svg viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges" role="img" aria-label="此頁連結的二維碼"><rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  }
+  var sheet = document.getElementById('shareSheet');
   document.getElementById('shareBtn').addEventListener('click', function () {
-    var data = { title: document.title, text: '香港身後事辦理指南（資料僅供參考，以官方公布為準）', url: location.href };
-    if (navigator.share) navigator.share(data).catch(function () {});
-    else copy(location.href, '已複製連結');
+    var url = location.href, box = document.getElementById('qrBox');
+    document.getElementById('shareUrl').textContent = url;
+    document.getElementById('sheetNative').hidden = !navigator.share;
+    document.getElementById('sheetCopy').textContent = '複製連結';
+    box.innerHTML = '<p class="muted">正在產生二維碼…</p>';
+    loadQr().then(function (lib) { box.innerHTML = qrSvg(lib, url); }).catch(function () { box.innerHTML = '<p class="muted">未能產生二維碼，請改用複製連結。</p>'; });
+    if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', '');
+  });
+  sheet.addEventListener('click', function (e) {
+    if (e.target === sheet) { sheet.close(); return; } // tap on backdrop
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'sheetClose') sheet.close();
+    else if (b.id === 'sheetNative') navigator.share({ title: document.title, text: '香港身後事辦理指南（資料僅供參考，以官方公布為準）', url: location.href }).catch(function () {});
+    else if (b.id === 'sheetCopy') {
+      var done = function () { b.textContent = '已複製'; };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(location.href).then(done, function () { copy(location.href, '已複製連結'); });
+      else { copy(location.href, '已複製連結'); done(); }
+    }
   });
   document.getElementById('themeBtn').addEventListener('click', function () {
     var root = document.documentElement, cur = root.dataset.theme;

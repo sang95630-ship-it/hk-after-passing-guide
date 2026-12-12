@@ -1,8 +1,8 @@
 /* Offline support: cache the app shell and data. Bump VERSION after changing any file. */
-const VERSION = 'hkapg-v16';
+const VERSION = 'hkapg-v17';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
-  'assets/css/style.css', 'assets/js/app.js',
+  'assets/css/style.css', 'assets/js/app.js', 'assets/js/qrcode.min.js',
   'assets/icons/icon.svg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/icon-maskable-512.png',
   'data/steps.json', 'data/places.json', 'data/sources.json'
 ];
