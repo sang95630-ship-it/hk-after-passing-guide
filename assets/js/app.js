@@ -2,7 +2,28 @@
 (function () {
   'use strict';
 
-  var KEY = { checks: 'hkapg.checks', scenario: 'hkapg.scenario', origin: 'hkapg.origin', custom: 'hkapg.customOrigin', theme: 'hkapg.theme' };
+  var KEY = { checks: 'hkapg.checks', scenario: 'hkapg.scenario', origin: 'hkapg.origin', custom: 'hkapg.customOrigin', theme: 'hkapg.theme', palette: 'hkapg.palette' };
+  // Colour palettes: swatch = [light accent, dark accent], tc = theme-color [light, dark]
+  var PALETTES = [
+    { id: 'a', name: '石板灰藍', sw: ['#46606b', '#9fb8c2'], tc: ['#5b6b73', '#1d2427'] },
+    { id: 'b', name: '墨黑素白', sw: ['#333333', '#d0d0d0'], tc: ['#333333', '#1c1c1c'] },
+    { id: 'c', name: '檀木暖褐', sw: ['#6b5444', '#d2b8a0'], tc: ['#6b5444', '#241f1b'] },
+    { id: 'd', name: '松柏墨綠', sw: ['#3f5a4c', '#a3c2b0'], tc: ['#3f5a4c', '#1d2520'] },
+    { id: 'e', name: '鈦金屬', sw: ['#58554f', '#cdc8bf'], tc: ['#58554f', '#000000'] },
+    { id: 'f', name: '午夜', sw: ['#2e3a4b', '#b4c0d3'], tc: ['#2e3a4b', '#0b0d12'] }
+  ];
+  function findPalette(id) { return PALETTES.filter(function (x) { return x.id === id; })[0] || PALETTES[0]; }
+  function applyPalette(id) {
+    var pal = findPalette(id), root = document.documentElement;
+    if (pal.id === 'a') delete root.dataset.palette; else root.dataset.palette = pal.id;
+    var m = document.querySelectorAll('meta[name="theme-color"]');
+    if (m.length === 2) { m[0].setAttribute('content', pal.tc[0]); m[1].setAttribute('content', pal.tc[1]); }
+  }
+  function applyMode(mode) {
+    var root = document.documentElement;
+    if (mode === 'light' || mode === 'dark') root.dataset.theme = mode; else { delete root.dataset.theme; mode = 'auto'; }
+    save(KEY.theme, mode);
+  }
   var D = { steps: null, places: null, sources: null };
   var app = document.getElementById('app');
 
@@ -225,7 +246,22 @@
       '<a href="#/more/sources"><strong>資料來源</strong><span>官方連結及核實日期</span></a>' +
       '<a href="#/more/about"><strong>關於及私隱</strong><span>免責聲明</span></a>' +
       '<a href="#/steps"><strong>步驟時間線</strong><span>可勾選清單</span></a></div>' +
+      settingsHtml() +
       '<div class="card" style="margin-top:14px"><h2>需要傾訴</h2><p>社會福利署熱線：<a class="tel" href="tel:+85223432255">2343 2255</a></p>' + sourcesHtml(['swd_home']) + '</div>';
+  }
+
+  function settingsHtml() {
+    var mode = load(KEY.theme, 'auto'), pal = findPalette(load(KEY.palette, 'a')).id;
+    if (mode !== 'light' && mode !== 'dark') mode = 'auto';
+    var modes = [['auto', '跟隨系統'], ['light', '淺色'], ['dark', '深色']];
+    return '<section class="card settings" style="margin-top:14px"><h2>顯示設定</h2>' +
+      '<fieldset><legend>外觀</legend><div class="seg">' + modes.map(function (m) {
+        return '<label><input type="radio" name="mode" value="' + m[0] + '"' + (m[0] === mode ? ' checked' : '') + '><span>' + m[1] + '</span></label>';
+      }).join('') + '</div></fieldset>' +
+      '<fieldset><legend>色調</legend><div class="palettes">' + PALETTES.map(function (p) {
+        return '<label><input type="radio" name="palette" value="' + p.id + '"' + (p.id === pal ? ' checked' : '') + '><span class="pal"><span class="pal-sw" style="--a:' + p.sw[0] + ';--b:' + p.sw[1] + '" aria-hidden="true"></span>' + p.name + '</span></label>';
+      }).join('') + '</div></fieldset>' +
+      '<p class="muted" style="margin:0;font-size:.85rem">設定只儲存在此裝置。</p></section>';
   }
 
   // ---------- router ----------
@@ -265,6 +301,10 @@
       save(KEY.checks, checks);
       var it = document.getElementById('item-' + t.dataset.check); if (it) it.classList.toggle('done', t.checked);
       updateProgress();
+    } else if (t.name === 'mode') {
+      applyMode(t.value); toast(t.value === 'dark' ? '深色模式' : t.value === 'light' ? '淺色模式' : '跟隨系統');
+    } else if (t.name === 'palette') {
+      applyPalette(t.value); save(KEY.palette, t.value); toast('色調：' + findPalette(t.value).name);
     } else if (t.id === 'origin') {
       save(KEY.origin, t.value);
       var w = document.getElementById('customWrap'); if (w) w.hidden = t.value !== 'custom';
@@ -307,7 +347,8 @@
     var root = document.documentElement, cur = root.dataset.theme;
     var sysDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
     var next = (cur ? cur === 'dark' : sysDark) ? 'light' : 'dark';
-    root.dataset.theme = next; save(KEY.theme, next); toast(next === 'dark' ? '深色模式' : '淺色模式');
+    applyMode(next); toast(next === 'dark' ? '深色模式' : '淺色模式');
+    var r = app.querySelector('input[name="mode"][value="' + next + '"]'); if (r) r.checked = true;
   });
   // ---------- large title / tab bar on scroll ----------
   var tabbar = document.getElementById('tabbar'), topbar = document.getElementById('topbar'), largeTitle = document.getElementById('largeTitle');
@@ -328,6 +369,7 @@
   window.addEventListener('afterprint', function () { printOpen.forEach(function (d) { d.open = false; }); });
 
   // ---------- boot ----------
+  applyPalette(load(KEY.palette, 'a'));
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
   Promise.all([getJSON('data/steps.json'), getJSON('data/places.json'), getJSON('data/sources.json')]).then(function (res) {
     D.steps = res[0]; D.places = res[1]; D.sources = res[2];
