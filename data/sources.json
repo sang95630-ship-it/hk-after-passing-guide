@@ -400,5 +400,95 @@
     "title": "List of Licensed Funeral Parlours (PDF)",
     "url": "https://www.fehd.gov.hk/english/cc/lfp.pdf",
     "verifiedAt": "2026-12-12"
+  },
+  "mtr_map_huh": {
+    "org": "港鐵",
+    "title": "紅磡站街道圖（PDF）",
+    "url": "https://www.mtr.com.hk/archive/ch/services/maps/huh.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "mtr_map_chw": {
+    "org": "港鐵",
+    "title": "柴灣站街道圖（PDF）",
+    "url": "https://www.mtr.com.hk/archive/ch/services/maps/chw.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "mtr_map_fan": {
+    "org": "港鐵",
+    "title": "粉嶺站街道圖（PDF）",
+    "url": "https://www.mtr.com.hk/archive/ch/services/maps/fan.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "mtr_map_taw": {
+    "org": "港鐵",
+    "title": "大圍站街道圖（PDF）",
+    "url": "https://www.mtr.com.hk/archive/ch/services/maps/taw.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "mtr_map_shm": {
+    "org": "港鐵",
+    "title": "石門站街道圖（PDF）",
+    "url": "https://www.mtr.com.hk/archive/ch/services/maps/shm.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "mtr_map_adm": {
+    "org": "港鐵",
+    "title": "金鐘站街道圖（PDF）",
+    "url": "https://www.mtr.com.hk/archive/ch/services/maps/adm.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "mtr_map_nac": {
+    "org": "港鐵",
+    "title": "南昌站街道圖（PDF）",
+    "url": "https://www.mtr.com.hk/archive/ch/services/maps/nac.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "mtr_map_ssp": {
+    "org": "港鐵",
+    "title": "深水埗站街道圖（PDF）",
+    "url": "https://www.mtr.com.hk/archive/ch/services/maps/ssp.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "mtr_map_dih": {
+    "org": "港鐵",
+    "title": "鑽石山站街道圖（PDF）",
+    "url": "https://www.mtr.com.hk/archive/ch/services/maps/dih.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "mtr_map_wts": {
+    "org": "港鐵",
+    "title": "黃大仙站街道圖（PDF）",
+    "url": "https://www.mtr.com.hk/archive/ch/services/maps/wts.pdf",
+    "verifiedAt": "2026-12-12"
+  },
+  "mtr_k52a_route": {
+    "org": "港鐵",
+    "title": "巴士資訊：K52A 屯門站至曾咀（班次及車費）",
+    "url": "https://www.mtr.com.hk/ch/customer/services/searchBusRouteDetails.php?routeID=K52A",
+    "verifiedAt": "2026-12-12"
+  },
+  "fehd_map_xml": {
+    "org": "食物環境衞生署",
+    "title": "設施位置資料（XML，中文）",
+    "url": "https://www.fehd.gov.hk/tc_chi/map/fehd_map_c.xml",
+    "verifiedAt": "2026-12-12"
+  },
+  "fehd_map_xml_en": {
+    "org": "Food and Environmental Hygiene Department",
+    "title": "Facility location data (XML, English)",
+    "url": "https://www.fehd.gov.hk/english/map/fehd_map_e.xml",
+    "verifiedAt": "2026-12-12"
+  },
+  "fehd_ccn_escalator": {
+    "org": "食物環境衞生署",
+    "title": "連接柴灣新廈街與哥連臣角新廈靈灰安置所的行人通道開放",
+    "url": "https://www.fehd.gov.hk/tc_chi/cc/notice_cape_collinson_san_ha_columbarium_escalator.html",
+    "verifiedAt": "2026-12-12"
+  },
+  "gia_chungyeung2025": {
+    "org": "政府新聞處",
+    "title": "重陽節特別交通安排（2025-10-10，提及專線小巴 18M、64K）",
+    "url": "https://www.info.gov.hk/gia/general/202510/10/P2025101000650.htm",
+    "verifiedAt": "2026-12-12"
   }
 }

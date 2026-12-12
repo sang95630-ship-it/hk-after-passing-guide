@@ -154,10 +154,10 @@
         { "label": "查詢", "num": "23655321" },
         { "label": "查詢", "num": "23645364" }
       ],
-      "transport": { "mtr": ["鄰近港鐵站：紅磡站（未經官方核實，請以地圖確認）"] },
-      "transportStatus": "pending",
+      "transport": { "mtr": ["紅磡站 A3 或 C1 出口（港鐵街道圖所列同址寰宇殯儀館的出口；辦事處本身未有單獨列出）"] },
+      "transportStatus": "partial",
       "notes": ["與寰宇殯儀館同址（暢行道 6 號）。"],
-      "sources": ["fehd_intro", "fehd_intro_en", "fehd_niche_app", "fehd_lfp"],
+      "sources": ["fehd_intro", "fehd_intro_en", "fehd_niche_app", "fehd_lfp", "mtr_map_huh"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -174,8 +174,8 @@
         { "label": "萬國殯儀館", "num": "23031234" },
         { "label": "寰宇殯儀館", "num": "39776601" }
       ],
-      "transport": { "mtr": ["鄰近港鐵站：紅磡站（未經官方核實，請以地圖確認）"] },
-      "transportStatus": "pending",
+      "transport": { "mtr": ["紅磡站 A3 或 C1 出口（港鐵街道圖列出寰宇、萬國及世界殯儀館）"] },
+      "transportStatus": "verified",
       "notes": ["地址來自食環署持牌殯儀館處所名單；萬國及寰宇的電話及時間來自東華三院殯儀館網站。", "萬國及寰宇殯儀館均由東華三院營運；寰宇殯儀館須提供收費不超過綜援殮葬費津貼額的基本殯葬服務。", "世界殯儀館的電話未能在官方或該館網站核實，故不列出（待核實）。"],
       "sources": ["fehd_lfp", "fehd_lfp_en", "twghs_fp_contact", "twghs_fp_ifp", "twghs_fp_gfp"],
       "verifiedAt": "2026-12-12"
@@ -192,10 +192,10 @@
       "hours": ["辦事處：星期一至日 上午 8:00–下午 5:00（假日照常開放）", "禮堂可按需要每日 24 小時開放"],
       "phones": [{ "label": "鑽石山殯儀館", "num": "23260121" }],
       "transport": {
-        "bus": ["殯儀館免費穿梭巴士：循環線，途經黃大仙站 D2 出口（班次見殯儀館網站；設輪椅空間）"],
-        "mtr": ["鄰近港鐵站：鑽石山站（未經官方核實，請以地圖確認）"]
+        "mtr": ["黃大仙站 D2 出口，轉乘殯儀館免費穿梭巴士（港鐵街道圖未有列出殯儀館，故鑽石山站未經官方核實）"],
+        "bus": ["殯儀館免費穿梭巴士：循環線，途經黃大仙站 D2 出口；由殯儀館開出：下午 3:30、4:00、4:30、5:00，晚上 6:00 至 10:30 每 30 分鐘一班（網站未列上午班次；抵達時間按路面情況調整；設輪椅位）"]
       },
-      "transportStatus": "pending",
+      "transportStatus": "partial",
       "notes": ["地址來自食環署持牌殯儀館處所名單；電話、時間及穿梭巴士資料來自東華三院殯儀館網站。", "持牌樓層：中文名單列「2 樓（部份）、3 樓至 4 樓和天台」，英文名單另列地下至 1 樓（G/F-1/F），兩者不一致。"],
       "sources": ["fehd_lfp", "fehd_lfp_en", "twghs_fp_contact", "twghs_fp_dh"],
       "verifiedAt": "2026-12-12"
@@ -205,16 +205,19 @@
       "group": "crematorium",
       "name": "哥連臣角火葬場",
       "nameEn": "Cape Collinson Crematorium",
-      "addrZh": "香港柴灣哥連臣角道 9 號（食環署列為哥連臣角紀念花園地址）",
-      "addrEn": "9 Cape Collinson Road, Chai Wan, Hong Kong (address listed for Cape Collinson Garden of Remembrance)",
-      "addrStatus": "pending",
+      "addrZh": "香港柴灣歌連臣角道 9 號",
+      "addrEn": "9 Cape Collinson Road, Chai Wan, Hong Kong",
+      "addrStatus": "verified",
       "mapQuery": "哥連臣角火葬場",
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "火葬場", "num": "25561377" }],
-      "transport": { "mtr": ["鄰近港鐵站：柴灣站，再轉其他交通（未經官方核實，請以地圖確認）"] },
-      "transportStatus": "pending",
-      "notes": ["火葬場的門牌地址未見官方單獨列出，以上為同址紀念花園地址，待核實。"],
-      "sources": ["fehd_intro", "fehd_garden", "fehd_garden_en"],
+      "transport": {
+        "mtr": ["柴灣站 C 出口（港鐵街道圖列出往「歌連臣角」的接駁路線）"],
+        "minibus": ["專線小巴 18M：柴灣站 C 出口往歌連臣角（港鐵街道圖註明只於特定日期或時間提供服務；班次及下車站未經官方核實）"]
+      },
+      "transportStatus": "partial",
+      "notes": ["地址按食環署設施位置資料所列火葬場地址；建築署及食環署部分資料寫作「歌連臣角」，與「哥連臣角」為同一地方。"],
+      "sources": ["fehd_intro", "fehd_map_xml", "fehd_map_xml_en", "mtr_map_chw", "gia_chungyeung2025"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -222,16 +225,16 @@
       "group": "crematorium",
       "name": "鑽石山火葬場",
       "nameEn": "Diamond Hill Crematorium",
-      "addrZh": "九龍黃大仙蒲崗村道 199 號（食環署列為鑽石山紀念花園地址）",
-      "addrEn": "199 Po Kong Village Road, Wong Tai Sin, Kowloon (address listed for Diamond Hill Garden of Remembrance)",
-      "addrStatus": "pending",
+      "addrZh": "九龍黃大仙蒲崗村道 199 號",
+      "addrEn": "199 Po Kong Village Road, Wong Tai Sin, Kowloon",
+      "addrStatus": "verified",
       "mapQuery": "鑽石山火葬場",
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "火葬場", "num": "23259996" }],
       "transport": { "mtr": ["鄰近港鐵站：鑽石山站（未經官方核實，請以地圖確認）"] },
       "transportStatus": "pending",
-      "notes": ["火葬場的門牌地址未見官方單獨列出，以上為同址紀念花園地址，待核實。"],
-      "sources": ["fehd_intro", "fehd_garden", "fehd_garden_en"],
+      "notes": ["地址按食環署設施位置資料所列火葬場地址。", "港鐵鑽石山站及黃大仙站街道圖都沒有列出火葬場；鑽石山站街道圖所列往「鑽石山墳場」的小巴不等同往火葬場，故未列出。"],
+      "sources": ["fehd_intro", "fehd_map_xml", "fehd_map_xml_en", "mtr_map_dih", "mtr_map_wts"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -239,16 +242,16 @@
       "group": "crematorium",
       "name": "和合石火葬場",
       "nameEn": "Wo Hop Shek Crematorium",
-      "addrZh": "新界粉嶺和合石橋頭路",
-      "addrEn": "Kiu Tau Road, Wo Hop Shek, Fanling, New Territories",
+      "addrZh": "新界粉嶺橋頭路 15 號",
+      "addrEn": "15 Kiu Tau Road, Fanling, NT",
       "addrEnStatus": "verified",
       "mapQuery": "和合石火葬場",
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "火葬場", "num": "26755200" }],
-      "transport": { "mtr": ["鄰近港鐵站：粉嶺站，再轉其他交通（未經官方核實，請以地圖確認）"] },
-      "transportStatus": "pending",
-      "notes": ["政府電話簿所列地址沒有門牌號碼。"],
-      "sources": ["fehd_intro", "gov_dir_whs", "gov_dir_whs_en"],
+      "transport": { "mtr": ["粉嶺站 C 出口，再轉其他交通（港鐵街道圖列出「和合石墳場」，未有單獨列出火葬場）"] },
+      "transportStatus": "partial",
+      "notes": ["門牌按食環署設施位置資料；政府電話簿所列地址為「新界粉嶺和合石橋頭路」，沒有門牌號碼。", "港鐵粉嶺站街道圖的公共交通表沒有往和合石的路線。"],
+      "sources": ["fehd_intro", "fehd_map_xml", "fehd_map_xml_en", "gov_dir_whs", "gov_dir_whs_en", "mtr_map_fan"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -261,10 +264,13 @@
       "mapQuery": "富山火葬場",
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "火葬場", "num": "26995090" }],
-      "transport": { "mtr": ["鄰近港鐵站：大圍站（未經官方核實，請以地圖確認）"] },
-      "transportStatus": "pending",
+      "transport": {
+        "mtr": ["大圍站 D 或 G 出口（港鐵街道圖列出富山火葬場）"],
+        "minibus": ["專線小巴 64K：大圍站 A 出口往「富山」（港鐵街道圖；未寫明在火葬場停站）"]
+      },
+      "transportStatus": "verified",
       "notes": ["地址按政府電話簿所列火葬場辦事處地址；食環署所列富山紀念花園（同一場地）地址為新界沙田大圍下城門道。"],
-      "sources": ["fehd_intro", "gov_dir_fs", "gov_dir_fs_en", "fehd_garden", "fehd_garden_en"],
+      "sources": ["fehd_intro", "fehd_map_xml", "gov_dir_fs", "gov_dir_fs_en", "fehd_garden", "fehd_garden_en", "mtr_map_taw", "gia_chungyeung2025"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -276,15 +282,15 @@
       "addrEn": "Cheung Chau Crematorium, Cheung Chau, New Territories; 13 Wing Hau Street, Kwai Chung, New Territories",
       "addrStatus": "verified",
       "mapQuery": "長洲火葬場",
-      "hours": ["長洲：上午 8:30 至下午 5:30", "葵涌火葬場自 2024 年 8 月 14 日起暫停火化服務，預期 2028 年第一季恢復；同址靈灰安置所、紀念花園及骨灰暫存服務照常"],
+      "hours": ["長洲：上午 8:30 至下午 5:30", "葵涌火葬場自 2024 年 8 月 14 日起暫停火化服務；恢復時間：食環署服務簡介頁寫「預期 2028 年第一季」，同署設施位置資料寫「預期 2027 年底」。同址靈灰安置所、紀念花園及骨灰暫存服務照常"],
       "phones": [
         { "label": "長洲火葬場", "num": "29815177" },
         { "label": "葵涌火葬場", "num": "26144390" }
       ],
       "transport": {},
       "transportStatus": "pending",
-      "notes": ["食環署所列長洲紀念花園地址為長洲西灣長洲山頂道西；政府電話簿所列長洲墳場及火葬場辦事處地址為「新界長洲長洲火葬場」，沒有街道名稱。", "葵涌火葬場地址與食環署所列葵涌紀念花園地址相同。"],
-      "sources": ["fehd_intro", "gov_dir_kc", "gov_dir_cc_island", "fehd_garden", "fehd_garden_en", "fehd_booking"],
+      "notes": ["食環署所列長洲紀念花園地址為長洲西灣長洲山頂道西；政府電話簿所列長洲墳場及火葬場辦事處地址為「新界長洲長洲火葬場」，沒有街道名稱。", "葵涌火葬場門牌：政府電話簿及食環署紀念花園資料寫永孝街 13 號，食環署設施位置資料寫永孝街 11-13 號。"],
+      "sources": ["fehd_intro", "fehd_map_xml", "gov_dir_kc", "gov_dir_cc_island", "fehd_garden", "fehd_garden_en", "fehd_booking"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -298,16 +304,16 @@
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "安置所", "num": "27131077" }],
       "transport": {
-        "bus": ["港鐵巴士 K52A：屯門站 ⇄ 曾咀靈灰安置所（雙向定時班次，配合開放時間）"],
+        "bus": ["港鐵巴士 K52A：屯門站 ⇄ 曾咀。屯門站開出：星期一至五 8:00–17:00 每 60 分鐘；星期六 8:00–15:00 每 30 分鐘、15:00–17:00 每 60 分鐘；星期日及公眾假期 8:00–10:00 每 30 分鐘、10:00–15:00 每 20 分鐘、15:00–17:00 每 60 分鐘。曾咀開出時間比上述各段遲一小時（9:00–18:00）", "車費：成人 10.1 元；小童及長者 5.1 元；以樂悠咭或傷殘人士八達通 2 元。來往曾咀的乘客每程須拍八達通兩次（其中一次在曾咀巴士站收費器）"],
         "mtr": ["屯馬綫屯門站，轉乘 K52A"]
       },
       "transportStatus": "verified",
       "notes": [
         "場內車位有限，食環署呼籲盡量乘公共巴士。駕車拜祭須於到訪前 1 至 14 日網上預約。",
-        "K52A 班次及車費以港鐵最新公布為準；清明、重陽期間會加密。",
+        "K52A 班次及車費以港鐵最新公布為準；清明、重陽期間會延長服務及加密班次，實施特別交通安排期間不停輕鐵屯門站。",
         "公眾龕位抽籤不成功者，會自動編配此處龕位。"
       ],
-      "sources": ["fehd_tt_vehicle", "fehd_garden", "fehd_garden_en", "fehd_intro", "mtr_k52a", "mtr_bus"],
+      "sources": ["fehd_tt_vehicle", "fehd_garden", "fehd_garden_en", "fehd_intro", "mtr_k52a_route", "mtr_k52a", "mtr_bus"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -322,10 +328,10 @@
       "mapQuery": "哥連臣角新廈靈灰安置所",
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "安置所", "num": "28176162" }],
-      "transport": { "mtr": ["鄰近港鐵站：柴灣站，再轉其他交通（未經官方核實，請以地圖確認）"] },
-      "transportStatus": "pending",
+      "transport": { "mtr": ["柴灣站 A 出口，經柴灣新廈街的扶手電梯及行人通道前往（通道開放時間：每日上午 8:30 至下午 6:00）"] },
+      "transportStatus": "verified",
       "notes": ["地址按建築署 2024 年報項目介紹所列；建築署寫作「歌連臣角道」，食環署設施名稱寫作「哥連臣角」，指同一地方。", "建築署資料顯示，有蓋自動扶手電梯及樓梯連接山上的歌連臣角道與山下的柴灣新廈街。"],
-      "sources": ["fehd_intro", "fehd_niche_monthly", "archsd_ccn", "archsd_ccn_en"],
+      "sources": ["fehd_intro", "fehd_niche_monthly", "fehd_ccn_escalator", "archsd_ccn", "archsd_ccn_en", "mtr_map_chw"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -333,17 +339,17 @@
       "group": "columbarium",
       "name": "和合石靈灰安置所第六期（粉嶺）",
       "nameEn": "Wo Hop Shek Columbarium Phase VI",
-      "addrZh": "新界粉嶺和合石橋頭路（門牌號碼待核實）",
-      "addrEn": "",
-      "addrStatus": "pending",
-      "addrEnStatus": "pending",
+      "addrZh": "第六期 A 座：新界粉嶺橋頭路 11 號；第六期 B 座：新界粉嶺橋頭路 3 號",
+      "addrEn": "Block A: 11 Kiu Tau Road, Fanling, NT; Block B: 3 Kiu Tau Road, Fanling, NT",
+      "addrStatus": "verified",
+      "addrEnStatus": "verified",
       "mapQuery": "和合石靈灰安置所第六期",
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "和合石靈灰安置所", "num": "26964031" }],
-      "transport": { "mtr": ["鄰近港鐵站：粉嶺站，再轉其他交通（未經官方核實，請以地圖確認）"] },
-      "transportStatus": "pending",
-      "notes": ["「橋頭路 11 號」未能在官方來源核實，故未列出門牌。"],
-      "sources": ["fehd_intro", "fehd_niche_monthly", "fehd_garden"],
+      "transport": { "mtr": ["粉嶺站 C 出口，再轉其他交通（港鐵街道圖只列出「和合石墳場」，未有單獨列出靈灰安置所）"] },
+      "transportStatus": "partial",
+      "notes": ["門牌按食環署設施位置資料。", "沒有找到往安置所的官方巴士或小巴資料。"],
+      "sources": ["fehd_intro", "fehd_niche_monthly", "fehd_garden", "fehd_map_xml", "fehd_map_xml_en", "mtr_map_fan"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -356,10 +362,10 @@
       "mapQuery": "石門靈灰安置所",
       "hours": ["上午 8:30 至下午 6:00"],
       "phones": [{ "label": "安置所", "num": "24849055" }],
-      "transport": { "mtr": ["鄰近港鐵站：石門站（未經官方核實，請以地圖確認）"] },
-      "transportStatus": "pending",
+      "transport": { "mtr": ["石門站 D 出口（港鐵街道圖列出石門靈灰安置所及紀念花園）"] },
+      "transportStatus": "verified",
       "notes": ["全面禁香，不設燃燒香燭祭品設施。", "地址為食環署所列石門紀念花園地址（同一安置所）。"],
-      "sources": ["fehd_intro", "fehd_garden", "fehd_garden_en", "fehd_niche_monthly"],
+      "sources": ["fehd_intro", "fehd_garden", "fehd_garden_en", "fehd_niche_monthly", "fehd_map_xml", "mtr_map_shm"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -372,10 +378,10 @@
       "mapQuery": "香港金鐘道38號高等法院",
       "hours": ["星期一至五：上午 8:45–下午 1:00、下午 2:00–5:30", "星期六、日及公眾假日休息"],
       "phones": [{ "label": "查詢熱線", "num": "28401683" }],
-      "transport": { "mtr": ["鄰近港鐵站：金鐘站（未經官方核實出口，請以地圖確認）"] },
-      "transportStatus": "pending",
+      "transport": { "mtr": ["金鐘站 C1 出口（港鐵街道圖列出高等法院）"] },
+      "transportStatus": "verified",
       "notes": ["公眾申請組協助申請授予書須預約（電話、親臨或網上）。"],
-      "sources": ["jud_probate", "jud_probate_en"],
+      "sources": ["jud_probate", "jud_probate_en", "mtr_map_adm"],
       "verifiedAt": "2026-12-12"
     },
     {
@@ -388,10 +394,10 @@
       "mapQuery": "西九龍法院大樓",
       "hours": ["辦公時間：請參閱司法機構小冊子或致電查詢"],
       "phones": [{ "label": "死因裁判法庭", "num": "39166204" }],
-      "transport": { "mtr": ["鄰近港鐵站：南昌站／深水埗站（未經官方核實，請以地圖確認）"] },
-      "transportStatus": "pending",
+      "transport": { "mtr": ["南昌站 A1 出口（港鐵街道圖列出西九龍法院大樓；深水埗站街道圖未有列出）"] },
+      "transportStatus": "verified",
       "notes": ["中文地址按司法機構「聯絡方法」頁面所列。"],
-      "sources": ["jud_coroner", "jud_contact"],
+      "sources": ["jud_coroner", "jud_contact", "mtr_map_nac", "mtr_map_ssp"],
       "verifiedAt": "2026-12-12"
     }
   ]
