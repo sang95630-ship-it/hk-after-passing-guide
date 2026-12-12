@@ -78,7 +78,6 @@
     var sc = D.steps.meta.scenarios;
     var total = allItems().length, done = allItems().filter(function (i) { return checks[i.id]; }).length;
     return '' +
-      '<section class="notice" role="note"><strong>請注意：</strong>本網站資料僅供參考，不構成法律意見，以官方最新公布為準。標示「待核實」的內容未能以官方來源確認。</section>' +
       '<section class="card"><h1>身後事要辦的事，按時間一步步來</h1>' +
       '<p>親人離世後，需要辦理的手續不少。這裏按時間把主要步驟列出，每項附官方參考連結，可逐項剔選，進度只會儲存在這部手機。</p>' +
       '<p class="muted">已完成 ' + done + ' ／ ' + total + ' 項</p>' +
