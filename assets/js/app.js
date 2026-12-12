@@ -245,7 +245,9 @@
     else if (a === 'more') html = viewMore(r.parts[1], r.params);
     else html = viewHome();
     app.innerHTML = html;
-    document.querySelectorAll('.tabbar a').forEach(function (el) { if (el.dataset.tab === tab) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
+    var tabIdx = -1;
+    document.querySelectorAll('.tabbar a').forEach(function (el, i) { if (el.dataset.tab === tab) { el.setAttribute('aria-current', 'page'); tabIdx = i; } else el.removeAttribute('aria-current'); });
+    tabbar.style.setProperty('--ti', Math.max(tabIdx, 0)); tabbar.classList.toggle('no-lens', tabIdx < 0); tabbar.classList.remove('mini');
     var titles = { home: '首頁', steps: '步驟', places: '地點', search: '搜尋', more: '更多' };
     document.title = (titles[tab] ? titles[tab] + '｜' : '') + '身後事通｜香港身後事辦理指南';
     if (a === 'search') { var q = document.getElementById('q'); runSearch(q.value); }
@@ -307,6 +309,20 @@
     var next = (cur ? cur === 'dark' : sysDark) ? 'light' : 'dark';
     root.dataset.theme = next; save(KEY.theme, next); toast(next === 'dark' ? '深色模式' : '淺色模式');
   });
+  // ---------- large title / tab bar on scroll ----------
+  var tabbar = document.getElementById('tabbar'), topbar = document.getElementById('topbar'), largeTitle = document.getElementById('largeTitle');
+  var collapsed = false, lastY = window.scrollY, ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = Math.max(0, window.scrollY);
+    // Hysteresis (collapse >28px, expand <16px) avoids flicker around the threshold
+    var next = collapsed ? y > 16 : y > 28;
+    if (next !== collapsed) { collapsed = next; topbar.classList.toggle('collapsed', collapsed); largeTitle.classList.toggle('collapsed', collapsed); }
+    var d = y - lastY;
+    if (Math.abs(d) >= 6) { tabbar.classList.toggle('mini', d > 0 && y > 120); lastY = y; }
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
   var printOpen = [];
   window.addEventListener('beforeprint', function () { printOpen = []; app.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; printOpen.push(d); }); });
   window.addEventListener('afterprint', function () { printOpen.forEach(function (d) { d.open = false; }); });
@@ -316,6 +332,7 @@
   Promise.all([getJSON('data/steps.json'), getJSON('data/places.json'), getJSON('data/sources.json')]).then(function (res) {
     D.steps = res[0]; D.places = res[1]; D.sources = res[2];
     document.getElementById('lastVerified').textContent = D.steps.meta.lastVerified;
+    document.querySelectorAll('.lv').forEach(function (el) { el.textContent = D.steps.meta.lastVerified; });
     window.addEventListener('hashchange', render);
     render();
   }).catch(function () {
