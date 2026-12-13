@@ -562,5 +562,59 @@
     "title": "立法會文件：《行政長官 2025 年施政報告》公務員事務局的政策措施（2025-09-29，第 23 段：擴展恩恤假）",
     "url": "https://www.csb.gov.hk/tc_chi/info/files/20250929_Panel_c.pdf",
     "verifiedAt": "2026-12-12"
+  },
+  "twghs_pkg_dh": {
+    "org": "東華三院",
+    "title": "鑽石山殯儀館殯儀服務套裝（2026 年 10 月 1 日生效）",
+    "url": "https://funeralservices.tungwahcsd.org/content/files/diamond-hill-funeral-parlour/DHFP%20funeral%20package%202026_1.pdf",
+    "verifiedAt": "2026-12-13"
+  },
+  "twghs_pkg_cssa": {
+    "org": "東華三院",
+    "title": "綜援殮葬津貼套裝（2026 年 4 月 1 日生效）",
+    "url": "https://funeralservices.tungwahcsd.org/content/files/CSSA%20Package/%E6%9D%B1%E8%8F%AF%E4%B8%89%E9%99%A2CSSA_2026.pdf",
+    "verifiedAt": "2026-12-13"
+  },
+  "twghs_others": {
+    "org": "東華三院",
+    "title": "殯儀服務：其他配套（壽衣、祭品、紮作）",
+    "url": "https://funeralservices.tungwahcsd.org/others",
+    "verifiedAt": "2026-12-13"
+  },
+  "bowtie_rites": {
+    "org": "Bowtie（保險公司，非官方）",
+    "title": "殯儀服務及喪禮儀式收費",
+    "url": "https://www.bowtie.com.hk/learn/%E6%AE%AF%E5%84%80%E6%9C%8D%E5%8B%99-%E9%82%8A%E9%96%93%E5%A5%BD-%E5%96%AA%E7%A6%AE%E5%84%80%E5%BC%8F-%E6%94%B6%E8%B2%BB/",
+    "verifiedAt": "2026-12-13"
+  },
+  "sth_7th": {
+    "org": "星島頭條（傳媒，非官方）",
+    "title": "「頭七」路祭：紙紮舖談祭品",
+    "url": "https://www.stheadline.com/voice-topics/3523205/",
+    "verifiedAt": "2026-12-13"
+  },
+  "hk01_7th": {
+    "org": "香港01（傳媒，非官方）",
+    "title": "頭七回魂夜餐單",
+    "url": "https://www.hk01.com/%E8%97%9D%E6%96%87%E4%B8%AD%E5%9C%8B/528327/",
+    "verifiedAt": "2026-12-13"
+  },
+  "gia_cm_2022": {
+    "org": "政府新聞處",
+    "title": "食環署呼籲掃墓人士分散在清明節前後更長日子前往拜祭（2022）",
+    "url": "https://www.info.gov.hk/gia/general/202203/15/P2022031500449.htm",
+    "verifiedAt": "2026-12-13"
+  },
+  "fehd_tt_cm2026": {
+    "org": "食物環境衞生署",
+    "title": "2026 年清明節期間曾咀靈灰安置所交通及化寶爐特別安排",
+    "url": "https://www.fehd.gov.hk/tc_chi/cc/special_arrangements_at_tsang_tsui_columbarium_at_chingming.html",
+    "verifiedAt": "2026-12-13"
+  },
+  "fehd_newniche2026": {
+    "org": "食物環境衞生署",
+    "title": "編配和合石第六期、哥連臣角新廈及石門靈灰安置所骨灰龕位",
+    "url": "https://www.fehd.gov.hk/tc_chi/cc/newniche2026/index.html",
+    "verifiedAt": "2026-12-13"
   }
 }

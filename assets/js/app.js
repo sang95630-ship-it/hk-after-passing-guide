@@ -50,7 +50,7 @@
   function fmtTel(n) { return n.length === 8 ? n.slice(0, 4) + ' ' + n.slice(4) : n; }
   function daysSince(iso) { var t = Date.parse(iso + 'T00:00:00+08:00'); return isNaN(t) ? 9999 : Math.floor((Date.now() - t) / 864e5); }
 
-  function sourcesHtml(ids, verifiedAt) {
+  function sourcesHtml(ids, verifiedAt, heading) {
     if (!ids || !ids.length) return '';
     var li = ids.map(function (id) {
       var s = D.sources[id];
@@ -60,10 +60,12 @@
       return '<li>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + label + '</a>' : label) +
         '<br><span class="small">核實日期：' + esc(s.verifiedAt) + '</span>' + old + '</li>';
     }).join('');
-    return '<div class="sources"><strong>官方參考</strong>' + (verifiedAt ? '（本項核實日期：' + esc(verifiedAt) + '）' : '') + '<ul>' + li + '</ul></div>';
+    return '<div class="sources"><strong>' + (heading || '官方參考') + '</strong>' + (verifiedAt ? '（本項核實日期：' + esc(verifiedAt) + '）' : '') + '<ul>' + li + '</ul></div>';
   }
   function statusBadge(st) {
     if (st === 'pending') return '<span class="badge">待核實</span>';
+    if (st === 'community') return '<span class="badge">待核實・坊間說法</span>';
+    if (st === 'conflict') return '<span class="badge">說法不一</span>';
     if (st === 'partial') return '<span class="badge">部分待核實</span>';
     return '';
   }
@@ -189,6 +191,7 @@
     D.steps.faq.forEach(function (f, n) { index.push({ kind: '常見問題', title: f.q, text: f.a, href: '#/more/faq?open=' + n }); });
     D.steps.documents.forEach(function (d) { index.push({ kind: '文件', title: d.name + (d.form ? '（' + d.form + '）' : ''), text: d.issuer, href: '#/more/docs' }); });
     D.places.places.forEach(function (p) { index.push({ kind: '地點', title: p.name, text: [p.addrZh, p.addrEn, p.nameEn].concat(p.hours, p.notes || []).join(' '), href: '#/place/' + p.id }); });
+    D.steps.rites.stages.forEach(function (g) { g.items.forEach(function (i) { index.push({ kind: '祭祀・' + g.title, title: i.name, text: i.text, href: '#/more/rites' }); }); });
     D.steps.templates.forEach(function (t) { index.push({ kind: '範本', title: t.title, text: t.body, href: '#/more/templates' }); });
   }
   function hl(s, q) { var e = esc(s); if (!q) return e; var i = s.toLowerCase().indexOf(q.toLowerCase()); if (i < 0) return e.length > 120 ? e.slice(0, 120) + '…' : e;
@@ -231,6 +234,18 @@
       var keys = Object.keys(D.sources);
       return '<p><a href="#/more">‹ 更多</a></p><h1>資料來源</h1><p class="muted">本網站所有內容均參考以下官方頁面整理。如發現資料過時，請以官方最新公布為準。</p><div class="card">' + sourcesHtml(keys) + '</div>';
     }
+    if (sub === 'rites') {
+      var R = D.steps.rites;
+      return '<p><a href="#/more">‹ 更多</a></p><h1>祭祀與習俗</h1><p class="muted">' + esc(R.intro) + '</p>' +
+        R.stages.map(function (g) {
+          var ids = [], official = true;
+          g.items.forEach(function (i) { (i.sources || []).forEach(function (k) { if (ids.indexOf(k) < 0) ids.push(k); if (!/^(gia|fehd|twghs)_/.test(k)) official = false; }); });
+          return '<section class="card rite" id="rite-' + g.id + '"><h2>' + esc(g.title) + '</h2>' + (g.note ? '<p class="muted small">' + esc(g.note) + '</p>' : '') +
+            '<ul class="rite-list">' + g.items.map(function (i) {
+              return '<li><strong>' + esc(i.name) + '</strong>' + (i.status !== 'verified' ? ' ' + statusBadge(i.status) : '') + '<p>' + esc(i.text) + '</p></li>';
+            }).join('') + '</ul>' + sourcesHtml(ids, R.verifiedAt, official ? '官方及機構參考' : '參考來源（部分非官方）') + '</section>';
+        }).join('');
+    }
     if (sub === 'about') {
       return '<p><a href="#/more">‹ 更多</a></p><h1>關於本網站</h1><div class="card">' +
         '<p>「身後事通」（香港身後事辦理指南）整理香港親人離世後的主要手續，供家屬在醫院或殯儀館等場合於手機快速查閱。</p>' +
@@ -243,6 +258,7 @@
       '<a href="#/more/faq"><strong>常見問題</strong><span>時限、費用、龕位</span></a>' +
       '<a href="#/more/docs"><strong>文件總清單</strong><span>證明書及表格</span></a>' +
       '<a href="#/more/templates"><strong>通知信範本</strong><span>銀行、保險公司</span></a>' +
+      '<a href="#/more/rites"><strong>祭祀與習俗</strong><span>各階段物品及化寶</span></a>' +
       '<a href="#/more/sources"><strong>資料來源</strong><span>官方連結及核實日期</span></a>' +
       '<a href="#/more/about"><strong>關於及私隱</strong><span>免責聲明</span></a>' +
       '<a href="#/steps"><strong>步驟時間線</strong><span>可勾選清單</span></a></div>' +

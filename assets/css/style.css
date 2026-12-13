@@ -260,3 +260,9 @@ table.docs th { color: var(--ink-2); font-weight: 600; }
 .sheet-actions { display: flex; flex-direction: column; gap: 8px; }
 .sheet-actions .btn { width: 100%; justify-content: center; }
 .sheet-actions [hidden] { display: none; }
+
+/* Rites */
+.rite-list { list-style: none; padding: 0; margin: 0; }
+.rite-list li { padding: 10px 0; border-top: 1px solid var(--line); }
+.rite-list li:first-child { border-top: 0; padding-top: 2px; }
+.rite-list p { margin: 4px 0 0; }
