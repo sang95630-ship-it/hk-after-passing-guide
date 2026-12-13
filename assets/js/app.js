@@ -236,7 +236,7 @@
     }
     if (sub === 'rites') {
       var R = D.steps.rites;
-      return '<p><a href="#/more">‹ 更多</a></p><h1>祭祀與習俗</h1><p class="muted">' + esc(R.intro) + '</p>' +
+      return '<h1>祭祀與習俗</h1><p class="muted">' + esc(R.intro) + '</p>' +
         R.stages.map(function (g) {
           var ids = [], official = true;
           g.items.forEach(function (i) { (i.sources || []).forEach(function (k) { if (ids.indexOf(k) < 0) ids.push(k); if (!/^(gia|fehd|twghs)_/.test(k)) official = false; }); });
@@ -258,7 +258,6 @@
       '<a href="#/more/faq"><strong>常見問題</strong><span>時限、費用、龕位</span></a>' +
       '<a href="#/more/docs"><strong>文件總清單</strong><span>證明書及表格</span></a>' +
       '<a href="#/more/templates"><strong>通知信範本</strong><span>銀行、保險公司</span></a>' +
-      '<a href="#/more/rites"><strong>祭祀與習俗</strong><span>各階段物品及化寶</span></a>' +
       '<a href="#/more/sources"><strong>資料來源</strong><span>官方連結及核實日期</span></a>' +
       '<a href="#/more/about"><strong>關於及私隱</strong><span>免責聲明</span></a>' +
       '<a href="#/steps"><strong>步驟時間線</strong><span>可勾選清單</span></a></div>' +
@@ -294,7 +293,7 @@
     else if (a === 'places') html = viewPlaces();
     else if (a === 'place') { html = viewPlace(r.parts[1]); tab = 'places'; }
     else if (a === 'search') html = viewSearch(r.params);
-    else if (a === 'more') html = viewMore(r.parts[1], r.params);
+    else if (a === 'more') { html = viewMore(r.parts[1], r.params); if (r.parts[1] === 'rites') tab = 'rites'; }
     else html = viewHome();
     app.innerHTML = html;
     var tabIdx = -1;
