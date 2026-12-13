@@ -130,8 +130,8 @@ main { max-width: 760px; margin: 0 auto; padding: 12px 14px 8px; outline: none; 
 .item details { flex: 1; min-width: 0; }
 .item summary { list-style: none; cursor: pointer; padding: 12px 12px 12px 0; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; }
 .item summary::-webkit-details-marker { display: none; }
-.item summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); margin-right: 4px; transition: transform .2s; }
-.item details[open] summary::after { transform: rotate(-135deg); }
+.item summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); margin-right: 4px; transition: transform .38s cubic-bezier(.32, .72, 0, 1); }
+.item details[open]:not(.closing) summary::after { transform: rotate(-135deg); }
 .item.done summary .t { color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1px; }
 .item-body { padding: 0 14px 14px 0; }
 .badge { display: inline-block; font-size: .75rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: var(--warn-bg); color: var(--warn-ink); white-space: nowrap; }

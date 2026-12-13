@@ -294,6 +294,37 @@
   }
 
   // ---------- events (delegated) ----------
+  // Smooth open/close for <details>: animate height (interruptible) and fade the body
+  var reduceMotion = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: true };
+  var EASE = 'cubic-bezier(.32, .72, 0, 1)';
+  function toggleDetails(d) {
+    var closing = d.classList.contains('closing'), opening = !d.open || closing;
+    var start = d.getBoundingClientRect().height;
+    if (d._anim) { d._anim.cancel(); d._anim = null; }
+    if (d._fade) { d._fade.cancel(); d._fade = null; }
+    d.classList.toggle('closing', !opening);
+    if (opening) d.open = true;
+    var sum = d.querySelector('summary'), body = sum.nextElementSibling;
+    var end = opening ? d.getBoundingClientRect().height : sum.getBoundingClientRect().height;
+    var dur = Math.round(Math.min(420, Math.max(220, 180 + Math.abs(end - start) * 0.35)));
+    d.style.overflow = 'hidden';
+    var anim = d._anim = d.animate({ height: [start + 'px', end + 'px'] }, { duration: dur, easing: EASE });
+    if (body) d._fade = body.animate(opening
+      ? { opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }
+      : { opacity: [1, 0], transform: ['none', 'translateY(-6px)'] },
+      { duration: opening ? dur : Math.round(dur * 0.6), easing: EASE, fill: 'forwards' });
+    anim.onfinish = function () {
+      if (!opening) { d.open = false; d.classList.remove('closing'); }
+      if (d._fade) { d._fade.cancel(); d._fade = null; }
+      d.style.overflow = ''; d._anim = null;
+    };
+  }
+  app.addEventListener('click', function (e) {
+    var sum = e.target.closest('summary');
+    if (!sum || reduceMotion.matches || !sum.parentElement.animate) return;
+    e.preventDefault();
+    toggleDetails(sum.parentElement);
+  });
   app.addEventListener('change', function (e) {
     var t = e.target;
     if (t.dataset.check) {
@@ -320,7 +351,7 @@
     if (b.dataset.sc) { save(KEY.scenario, b.dataset.sc); location.hash = '#/steps'; render(); }
     else if (b.dataset.copy) copy(b.dataset.copy, '已複製地址');
     else if (b.dataset.copytpl) copy(D.steps.templates[+b.dataset.copytpl].body, '已複製範本');
-    else if (b.dataset.act === 'expand') { var ds = app.querySelectorAll('details'), open = !ds[0] || !ds[0].open; ds.forEach(function (d) { d.open = open; }); b.textContent = open ? '全部收起' : '全部展開'; }
+    else if (b.dataset.act === 'expand') { var ds = app.querySelectorAll('details'), open = !ds[0] || !ds[0].open; ds.forEach(function (d) { if (d._anim) { d._anim.cancel(); d._anim = null; } if (d._fade) { d._fade.cancel(); d._fade = null; } d.classList.remove('closing'); d.style.overflow = ''; d.open = open; }); b.textContent = open ? '全部收起' : '全部展開'; }
     else if (b.dataset.act === 'print') window.print();
     else if (b.dataset.act === 'reset') { if (window.confirm('確定清除所有剔選？')) { checks = {}; save(KEY.checks, checks); render(); toast('已清除'); } }
   });
