@@ -9,7 +9,7 @@
     { id: 'b', name: '墨黑素白', sw: ['#333333', '#d0d0d0'], tc: ['#333333', '#1c1c1c'] },
     { id: 'c', name: '檀木暖褐', sw: ['#6b5444', '#d2b8a0'], tc: ['#6b5444', '#241f1b'] },
     { id: 'd', name: '松柏墨綠', sw: ['#3f5a4c', '#a3c2b0'], tc: ['#3f5a4c', '#1d2520'] },
-    { id: 'e', name: '鈦金屬', sw: ['#58554f', '#cdc8bf'], tc: ['#58554f', '#000000'] },
+    { id: 'e', name: '鈦金屬', sw: ['#58554f', '#cdc8bf'], tc: ['#58554f', '#0a0a0a'] },
     { id: 'f', name: '午夜', sw: ['#2e3a4b', '#b4c0d3'], tc: ['#2e3a4b', '#0b0d12'] }
   ];
   function findPalette(id) { return PALETTES.filter(function (x) { return x.id === id; })[0] || PALETTES[0]; }
@@ -299,6 +299,7 @@
     renderRail();
     var tabIdx = -1;
     document.querySelectorAll('.tabbar a').forEach(function (el, i) { if (el.dataset.tab === tab) { el.setAttribute('aria-current', 'page'); tabIdx = i; } else el.removeAttribute('aria-current'); });
+    var sb = document.getElementById('searchBtn'); if (sb) { if (tab === 'search') sb.setAttribute('aria-current', 'page'); else sb.removeAttribute('aria-current'); }
     tabbar.style.setProperty('--ti', Math.max(tabIdx, 0)); tabbar.classList.toggle('no-lens', tabIdx < 0); tabbar.classList.remove('mini');
     var titles = { home: '首頁', steps: '步驟', places: '地點', search: '搜尋', more: '更多' };
     document.title = (titles[tab] ? titles[tab] + '｜' : '') + '身後事通｜香港身後事辦理指南';
