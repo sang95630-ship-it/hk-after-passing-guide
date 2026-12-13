@@ -296,6 +296,7 @@
     else if (a === 'more') { html = viewMore(r.parts[1], r.params); if (r.parts[1] === 'rites') tab = 'rites'; }
     else html = viewHome();
     app.innerHTML = html;
+    renderRail();
     var tabIdx = -1;
     document.querySelectorAll('.tabbar a').forEach(function (el, i) { if (el.dataset.tab === tab) { el.setAttribute('aria-current', 'page'); tabIdx = i; } else el.removeAttribute('aria-current'); });
     tabbar.style.setProperty('--ti', Math.max(tabIdx, 0)); tabbar.classList.toggle('no-lens', tabIdx < 0); tabbar.classList.remove('mini');
@@ -382,7 +383,29 @@
       var items = p.items.filter(function (i) { return visible(i, sc); }), d = items.filter(function (i) { return checks[i.id]; }).length;
       var bar = el.querySelector('.progress'); bar.setAttribute('aria-valuenow', d); bar.firstChild.style.width = (100 * d / items.length) + '%';
     });
+    renderRail();
   }
+
+  // ---------- desktop side rail (shown at >= 1280px): page contents + help ----------
+  var rail = document.getElementById('rail');
+  function renderRail() {
+    if (!rail) return;
+    var heads = [].slice.call(app.querySelectorAll('h2')), rows = '';
+    heads.forEach(function (h, n) {
+      if (!h.id) h.id = 'sec-' + n;
+      var ph = h.closest('.phase'), cnt = '';
+      if (ph) { var pr = ph.querySelector('.progress'); if (pr) cnt = '<span class="rail-cnt">' + pr.getAttribute('aria-valuenow') + '／' + pr.getAttribute('aria-valuemax') + '</span>'; }
+      rows += '<li><button type="button" data-jump="' + h.id + '"><span>' + esc(h.textContent) + '</span>' + cnt + '</button></li>';
+    });
+    rail.innerHTML = (heads.length >= 2 ? '<h2 class="rail-h">本頁目錄</h2><ol class="rail-toc">' + rows + '</ol>' : '') +
+      '<div class="card rail-help"><h2 class="rail-h">需要傾訴</h2><p>社會福利署熱線<br><a class="tel" href="tel:+85223432255">2343 2255</a></p></div>' +
+      '<p class="small muted">資料僅供參考，不構成法律意見，以官方最新公布為準。</p>';
+  }
+  if (rail) rail.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-jump]'); if (!b) return;
+    var t = document.getElementById(b.dataset.jump); if (!t) return;
+    t.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+  });
 
   // ---------- share sheet with QR code ----------
   var qrLib = null;

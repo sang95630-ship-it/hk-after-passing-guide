@@ -266,3 +266,45 @@ table.docs th { color: var(--ink-2); font-weight: 600; }
 .rite-list li { padding: 10px 0; border-top: 1px solid var(--line); }
 .rite-list li:first-child { border-top: 0; padding-top: 2px; }
 .rite-list p { margin: 4px 0 0; }
+
+/* Desktop layout: left navigation (>= 1024px), plus right rail (>= 1280px) */
+.rail { display: none; }
+@media screen and (min-width: 1024px) {
+  body { padding: 64px 0 0 240px; }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; }
+  .topbar::before { opacity: 1; }
+  .topbar-inner { max-width: none; min-height: 64px; padding: 8px 24px; }
+  .topbar .brand { opacity: 1; transform: none; pointer-events: auto; }
+  .large-title { display: none; }
+  main { max-width: 860px; padding: 20px 32px 8px; min-height: calc(100dvh - 64px); }
+  .site-footer { max-width: 860px; padding: 12px 32px 28px; }
+  #app h2, .phase { scroll-margin-top: 84px; }
+  .tabbar, .tabbar.mini { top: 64px; bottom: 0; left: 0; right: auto; width: 240px; max-width: none; margin: 0; display: flex; flex-direction: column; gap: 4px;
+    padding: 16px 12px; border-radius: 0; background: var(--surface); border: 0; border-right: 1px solid var(--line); box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
+  .tb-lens { display: none; }
+  .tabbar a, .tabbar.mini a { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 14px; font-size: 1rem; border-radius: 12px; }
+  .tabbar.mini a span { opacity: 1; height: 1.3em; }
+  .tabbar a:hover { background: var(--surface-2); }
+  .tabbar a[aria-current="page"] { background: var(--accent-soft); }
+  .tabbar a[aria-current="page"] svg { transform: none; }
+  .toast { bottom: 28px; }
+  .grid-links { grid-template-columns: repeat(3, 1fr); }
+  .place-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+}
+@media screen and (min-width: 1280px) {
+  body { padding-right: 320px; }
+  main, .site-footer { max-width: 800px; }
+  .grid-links { grid-template-columns: 1fr 1fr; }
+  .place-list { grid-template-columns: 1fr; }
+  .rail { display: block; position: fixed; top: 64px; right: 0; bottom: 0; width: 320px; padding: 20px; overflow-y: auto;
+    border-left: 1px solid var(--line); background: var(--bg); font-size: .92rem; }
+  .rail-h { font-size: 1rem; margin: 0 0 10px; }
+  .rail-toc { list-style: none; padding: 0; margin: 0 0 18px; }
+  .rail-toc button { display: flex; width: 100%; justify-content: space-between; gap: 8px; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 10px;
+    background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .rail-toc button:hover { background: var(--accent-soft); }
+  .rail-cnt { color: var(--ink-2); flex: none; }
+  .rail-help { padding: 14px; }
+  .rail-help p { margin: 0; }
+}
