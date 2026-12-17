@@ -50,7 +50,7 @@
   function fmtTel(n) { return n.length === 8 ? n.slice(0, 4) + ' ' + n.slice(4) : n; }
   function daysSince(iso) { var t = Date.parse(iso + 'T00:00:00+08:00'); return isNaN(t) ? 9999 : Math.floor((Date.now() - t) / 864e5); }
 
-  function sourcesHtml(ids, verifiedAt, heading) {
+  function sourcesHtml(ids, verifiedAt, heading, bare) {
     if (!ids || !ids.length) return '';
     var li = ids.map(function (id) {
       var s = D.sources[id];
@@ -60,6 +60,7 @@
       return '<li>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + label + '</a>' : label) +
         '<br><span class="small">核實日期：' + esc(s.verifiedAt) + '</span>' + old + '</li>';
     }).join('');
+    if (bare) return '<div class="sources bare"><ul>' + li + '</ul></div>';
     return '<div class="sources"><strong>' + (heading || '官方參考') + '</strong>' + (verifiedAt ? '（本項核實日期：' + esc(verifiedAt) + '）' : '') + '<ul>' + li + '</ul></div>';
   }
   function statusBadge(st) {
@@ -332,7 +333,8 @@
           return '<section class="card rite" id="rite-' + g.id + '"><h2>' + esc(g.title) + '</h2>' + (g.note ? '<p class="muted small">' + esc(g.note) + '</p>' : '') +
             '<ul class="rite-list">' + g.items.map(function (i) {
               return '<li><strong>' + esc(i.name) + '</strong>' + (i.status !== 'verified' ? ' ' + statusBadge(i.status) : '') + '<p>' + esc(i.text) + '</p></li>';
-            }).join('') + '</ul>' + sourcesHtml(ids, R.verifiedAt, official ? '官方及機構參考' : '參考來源（部分非官方）') + '</section>';
+            }).join('') + '</ul>' + '<details class="src-fold"><summary><span class="t">' + (official ? '官方及機構參考' : '參考來源（部分非官方）') +
+              '<span class="src-n">' + ids.length + ' 項・核實日期 ' + esc(R.verifiedAt) + '</span></span></summary>' + sourcesHtml(ids, null, null, true) + '</details></section>';
         }).join('');
     }
     if (sub === 'about') {
@@ -389,7 +391,7 @@
     var tabIdx = -1;
     document.querySelectorAll('.tabbar a').forEach(function (el, i) { if (el.dataset.tab === tab) { el.setAttribute('aria-current', 'page'); tabIdx = i; } else el.removeAttribute('aria-current'); });
     var sb = document.getElementById('searchBtn'); if (sb) { if (tab === 'search') sb.setAttribute('aria-current', 'page'); else sb.removeAttribute('aria-current'); }
-    tabbar.style.setProperty('--ti', Math.max(tabIdx, 0)); tabbar.classList.toggle('no-lens', tabIdx < 0); tabbar.classList.remove('mini');
+    tabbar.style.setProperty('--ti', Math.max(tabIdx, 0)); tabbar.classList.toggle('no-lens', tabIdx < 0); tabbar.classList.remove('mini'); syncTop(0);
     var titles = { home: '首頁', steps: '步驟', places: '地點', search: '搜尋', more: '更多' };
     document.title = (titles[tab] ? titles[tab] + '｜' : '') + '身後事通｜香港身後事辦理指南';
     if (a === 'search') { var q = document.getElementById('q'); runSearch(q.value); }
@@ -587,7 +589,24 @@
     if (next !== collapsed) { collapsed = next; topbar.classList.toggle('collapsed', collapsed); largeTitle.classList.toggle('collapsed', collapsed); }
     var d = y - lastY;
     if (Math.abs(d) >= 6) { tabbar.classList.toggle('mini', d > 0 && y > 120); lastY = y; }
+    syncTop(y);
   }
+  // Back-to-top: on phones it appears beside the tab bar while the bar is shrunk (scrolling down);
+  // on desktop (side navigation) whenever the page is scrolled past about one screen.
+  var toTop = document.getElementById('toTop'), topShown = false;
+  var deskMq = window.matchMedia ? matchMedia('(min-width: 1024px)') : { matches: false };
+  function syncTop(y) {
+    if (!toTop) return;
+    var show = y > innerHeight * 0.8 && (deskMq.matches || tabbar.classList.contains('mini'));
+    if (show === topShown) return;
+    topShown = show;
+    toTop.classList.toggle('show', show); tabbar.classList.toggle('has-top', show);
+    toTop.tabIndex = show ? 0 : -1; toTop.setAttribute('aria-hidden', show ? 'false' : 'true');
+  }
+  toTop.addEventListener('click', function () {
+    toTop.blur();
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  });
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
   var printOpen = [];
