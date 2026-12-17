@@ -77,6 +77,18 @@
   function visible(item, sc) { return sc === 'all' || !item.scenarios || item.scenarios.indexOf(sc) !== -1; }
 
   // ---------- views ----------
+  function homeNextHtml() {
+    var death = deathDate();
+    if (!death) return '<a class="card home-next empty" href="#/steps?dl=1"><span>重要日子</span><strong>輸入離世日期，計算各項限期</strong></a>';
+    var rows = D.steps.deadlines.items.map(function (x) { return dlCalc(x, death); })
+      .filter(function (r) { return r.left >= 0 && !r.x.start; }).sort(function (a, b) { return a.due - b.due; });
+    if (!rows.length) return '<a class="card home-next" href="#/steps?dl=1"><span>重要日子</span><strong>列出的限期已全部過去</strong></a>';
+    var r = rows[0], y = r.due.getFullYear() !== todayDate().getFullYear();
+    return '<a class="card home-next" href="#/steps?dl=1"><span>下一個限期</span>' +
+      '<strong>' + md(r.due, y) + '（' + wd(r.due) + '）</strong>' + esc(r.x.label) +
+      ' <span class="dl-chip ' + rowClass(r) + '">' + leftText(r) + '</span>' +
+      (rows.length > 1 ? '<em>其後還有 ' + (rows.length - 1) + ' 項，查看全部</em>' : '<em>查看全部</em>') + '</a>';
+  }
   function viewHome() {
     var sc = D.steps.meta.scenarios;
     var total = allItems().length, done = allItems().filter(function (i) { return checks[i.id]; }).length;
@@ -85,6 +97,7 @@
       '<p>親人離世後，需要辦理的手續不少。這裏按時間把主要步驟列出，每項附官方參考連結，可逐項剔選，進度只會儲存在這部手機。</p>' +
       '<p class="muted">已完成 ' + done + ' ／ ' + total + ' 項</p>' +
       '<div class="btn-row"><a class="btn" href="#/steps">開始查看步驟</a><a class="btn secondary" href="#/places">地點及交通</a></div></section>' +
+      homeNextHtml() +
       '<section><h2>先選擇情況</h2><div class="grid-links">' +
       sc.map(function (s) { return '<a href="#/steps?s=' + s.id + '"><strong>' + esc(s.label) + '</strong><span>只顯示相關步驟</span></a>'; }).join('') +
       '<a href="#/more/docs"><strong>文件總清單</strong><span>要預備的證明書及表格</span></a></div></section>' +
@@ -98,6 +111,7 @@
   function viewSteps(params) {
     var scId = params.s || load(KEY.scenario, 'all');
     if (params.s) save(KEY.scenario, scId);
+    if (params.dl) save(KEY.dlOpen, true);
     var scs = [{ id: 'all', label: '全部情況', short: '全部' }].concat(D.steps.meta.scenarios);
     var html = '<h1>步驟時間線</h1>' + dlCardHtml() + '<p class="scf-h" id="scfH">離世情況</p><div class="scf" role="group" aria-labelledby="scfH">' +
       scs.map(function (s) { return '<button type="button" data-sc="' + s.id + '" aria-pressed="' + (s.id === scId) + '" aria-label="' + esc(s.label) + '">' + esc(s.short || s.label) + '</button>'; }).join('') +
@@ -198,7 +212,7 @@
       '<input type="date" id="deathDate" max="' + ymd(todayDate()) + '" value="' + (death ? ymd(death) : '') + '">' +
       '<span class="dl-wd" id="dlWd">' + (death ? wd(death) : '') + '</span>' +
       '<button type="button" class="btn secondary dl-clear" data-act="dlclear"' + (death ? '' : ' hidden') + '>清除</button></div>' +
-      '<div id="dlList">' + (death ? dlRowsHtml(death) : '') + '</div>' +
+      '<div id="dlList">' + (death ? dlRowsHtml(death) + icsHtml(death) : '') + '</div>' +
       '<details class="dl-rule"><summary>計法及注意事項</summary><div class="dl-more"><p>' + esc(L.rule) + '</p>' + sourcesHtml(L.sources, L.verifiedAt) + '</div></details>' +
       '<p class="small muted">離世日期只存於本機，不會上傳。日子僅供參考，以有關部門通知為準。</p></div></details>';
   }
@@ -207,9 +221,56 @@
     if (!g('dl')) return;
     g('dlSub').textContent = dlSubText(death);
     g('dlWd').textContent = death ? wd(death) : '';
-    g('dlList').innerHTML = death ? dlRowsHtml(death) : '';
+    g('dlList').innerHTML = death ? dlRowsHtml(death) + icsHtml(death) : '';
     app.querySelector('[data-act="dlclear"]').hidden = !death;
     app.querySelectorAll('.dl-slot').forEach(function (el) { el.innerHTML = chipHtml(el.dataset.dl); });
+  }
+  // Calendar file (.ics): built on this device only; all-day events with a reminder at 09:00 the day before
+  function icsEsc(t) { return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+  function icsFold(line) {
+    var out = [], cur = '', n = 0, lim = 75;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i], c = ch.charCodeAt(0);
+      if (c >= 0xD800 && c <= 0xDBFF && i + 1 < line.length) { ch += line[++i]; }
+      var b = unescape(encodeURIComponent(ch)).length;
+      if (n + b > lim) { out.push(cur); cur = ' '; n = 1; lim = 75; }
+      cur += ch; n += b;
+    }
+    out.push(cur); return out.join('\r\n');
+  }
+  function icsText(death) {
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    var base = location.href.split('#')[0];
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//hk-after-passing-guide//key-dates//ZH-HK', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc('身後事通・重要日子')];
+    var rows = D.steps.deadlines.items.map(function (x) { return dlCalc(x, death); }).filter(function (r) { return r.left >= 0; });
+    rows.forEach(function (r) {
+      var x = r.x, d = ymd(r.due).replace(/-/g, ''), e = ymd(addPeriod(r.due, 1, 'd')).replace(/-/g, '');
+      var title = (x.start ? '' : '限期：') + x.label;
+      var desc = x.basis +
+        (r.ext ? ' 最後一天是公眾假日，按法例可順延至 ' + md(r.ext, true) + '（' + wd(r.ext) + '）。建議在原定日子前辦妥。' : '') +
+        (x.law || x.start ? '' : ' 部門未有說明計法及遇假日的安排，請向有關部門確認。') +
+        (x.start ? '' : ' 計法：離世當日不計。') + ' 日子僅供參考，以有關部門通知為準；資料僅供參考，不構成法律意見。';
+      L.push('BEGIN:VEVENT', 'UID:' + x.step + '-' + d + '@hk-after-passing-guide', 'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + e, 'SUMMARY:' + icsEsc(title), 'DESCRIPTION:' + icsEsc(desc),
+        'URL:' + base + '#/steps?open=' + x.step, 'TRANSP:TRANSPARENT',
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(title), 'TRIGGER:-PT15H', 'END:VALARM', 'END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return { text: L.map(icsFold).join('\r\n') + '\r\n', count: rows.length };
+  }
+  function downloadIcs() {
+    var death = deathDate(); if (!death) return;
+    var r = icsText(death); if (!r.count) { toast('沒有未過期的限期'); return; }
+    var url = URL.createObjectURL(new Blob([r.text], { type: 'text/calendar;charset=utf-8' }));
+    var a = document.createElement('a'); a.href = url; a.download = 'key-dates.ics'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    toast('已產生日曆檔（' + r.count + ' 項），請開啟以加入日曆');
+  }
+  function icsHtml(death) {
+    var n = D.steps.deadlines.items.filter(function (x) { return dlCalc(x, death).left >= 0; }).length;
+    if (!n) return '';
+    return '<div class="dl-ics"><button type="button" class="btn secondary" data-act="ics">加入手機日曆（' + n + ' 項）</button>' +
+      '<p class="small muted">下載 .ics 日曆檔，只包括未過期的限期，會在前一日上午 9 時提醒。檔案在本機產生，不經任何伺服器。</p></div>';
   }
   function setDeathDate(v) {
     if (v) save(KEY.death, v); else { try { localStorage.removeItem(KEY.death); } catch (e) { /* ignore */ } }
@@ -486,6 +547,7 @@
     else if (b.dataset.copytpl) copy(D.steps.templates[+b.dataset.copytpl].body, '已複製範本');
     else if (b.dataset.act === 'expand') { var ds = app.querySelectorAll('.timeline details'), open = !ds[0] || !ds[0].open; ds.forEach(function (d) { if (d._anim) { d._anim.cancel(); d._anim = null; } if (d._fade) { d._fade.cancel(); d._fade = null; } d.classList.remove('closing'); d.style.overflow = ''; d.open = open; }); b.textContent = open ? '全部收起' : '全部展開'; }
     else if (b.dataset.act === 'print') window.print();
+    else if (b.dataset.act === 'ics') downloadIcs();
     else if (b.dataset.act === 'dlclear') { var di = document.getElementById('deathDate'); if (di) di.value = ''; setDeathDate(''); toast('已清除離世日期'); }
     else if (b.dataset.goto) {
       var it = document.getElementById('item-' + b.dataset.goto);

@@ -256,6 +256,17 @@ table.docs th { color: var(--ink-2); font-weight: 600; }
 .src-n { display: block; font-weight: 400; font-size: .78rem; margin-top: 2px; }
 .sources.bare { border-top: 0; margin-top: 0; padding: 0 0 8px; }
 
+.dl-ics { margin-top: 10px; }
+.dl-ics .btn { width: 100%; justify-content: center; }
+.dl-ics p { margin: 6px 0 0; }
+/* Home: next deadline */
+.home-next { display: block; text-decoration: none; color: var(--ink); position: relative; padding-right: 36px; }
+.home-next::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--ink-2); border-top: 2px solid var(--ink-2); transform: translateY(-50%) rotate(45deg); }
+.home-next > span:first-child { display: block; font-size: .85rem; color: var(--ink-2); margin-bottom: 2px; }
+.home-next strong { margin-right: 4px; }
+.home-next em { display: block; font-style: normal; font-size: .85rem; color: var(--accent); margin-top: 6px; }
+.home-next.empty strong { font-weight: 600; }
+
 /* Back-to-top button beside the shrunk tab bar (transform/opacity only, so it runs on the compositor) */
 .to-top { position: fixed; right: 16px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 30; width: 52px; height: 52px; padding: 0; border-radius: 50%;
   display: grid; place-items: center; color: var(--ink); cursor: pointer;
@@ -306,7 +317,9 @@ table.docs th { color: var(--ink-2); font-weight: 600; }
 .seg label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 8px; font-size: .92rem; cursor: pointer; color: var(--ink); }
 .seg input, .palettes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .seg span { flex: 1; align-self: stretch; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
-.seg input:checked + span { background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); font-weight: 600; }
+.seg input:checked + span { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), 0 1px 3px rgba(0, 0, 0, .18); font-weight: 600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg input:checked + span { background: var(--accent-soft); background: color-mix(in srgb, var(--ink) 16%, var(--surface-2)); } }
+:root[data-theme="dark"] .seg input:checked + span { background: var(--accent-soft); background: color-mix(in srgb, var(--ink) 16%, var(--surface-2)); }
 .seg input:focus-visible + span, .palettes input:focus-visible + .pal { outline: 3px solid var(--focus); outline-offset: 2px; }
 .palettes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .palettes label { cursor: pointer; }
