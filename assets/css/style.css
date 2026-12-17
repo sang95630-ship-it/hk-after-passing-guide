@@ -205,11 +205,48 @@ table.docs th { color: var(--ink-2); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
+/* Key dates card (date of death -> deadlines) */
+.dl { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 14px; }
+.dl > summary, .dl-it > summary, .dl-rule > summary { list-style: none; cursor: pointer; }
+.dl summary::-webkit-details-marker { display: none; }
+.dl > summary { padding: 14px 16px; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; }
+.dl > summary::after, .dl-it > summary::after, .dl-rule > summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); margin-right: 4px; transition: transform .38s cubic-bezier(.32, .72, 0, 1); }
+.dl[open]:not(.closing) > summary::after, .dl-it[open]:not(.closing) > summary::after, .dl-rule[open]:not(.closing) > summary::after { transform: rotate(-135deg); }
+.dl-sub { display: block; font-weight: 400; font-size: .85rem; color: var(--ink-2); margin-top: 2px; }
+.dl-body { padding: 0 16px 12px; }
+.dl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dl-row label { width: 100%; font-size: .85rem; color: var(--ink-2); }
+#deathDate { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 6px 10px; }
+.dl-wd { color: var(--ink-2); font-size: .92rem; }
+.dl-clear { margin-left: auto; min-height: 40px; }
+.dl-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.dl-list > li { border-top: 1px solid var(--line); }
+.dl-it > summary { display: grid; grid-template-columns: 92px 1fr auto 13px; gap: 8px; align-items: center; padding: 10px 0; min-height: 48px; font-size: .92rem; }
+.dl-d { font-weight: 700; font-variant-numeric: tabular-nums; }
+.dl-d small { display: block; white-space: nowrap; font-weight: 400; font-size: .75rem; color: var(--ink-2); }
+.dl-n { font-size: .78rem; color: var(--ink-2); white-space: nowrap; }
+.dl-list .soon .dl-n { color: var(--warn-ink); background: var(--warn-bg); padding: 1px 8px; border-radius: 99px; font-weight: 600; }
+.dl-list .past .dl-d, .dl-list .past .dl-t { color: var(--ink-2); }
+.dl-list .past .dl-d { text-decoration: line-through; text-decoration-thickness: 1px; }
+.dl-more { padding: 0 0 12px; font-size: .88rem; color: var(--ink-2); }
+.dl-more p { margin: 0 0 6px; }
+.dl-it .dl-more { padding-left: 100px; }
+.dl-rule > summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 8px 0; margin-top: 6px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--ink-2); }
+.link-btn { font: inherit; background: none; border: 0; padding: 0; min-height: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.dl-slot { display: block; margin-top: 4px; }
+.dl-slot:empty { display: none; }
+.dl-chip { display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--ink); }
+.dl-chip.soon { background: var(--warn-bg); color: var(--warn-ink); }
+.dl-chip.past { background: var(--surface-2); color: var(--ink-2); font-weight: 500; }
+.item { scroll-margin-top: 84px; }
+@media (max-width: 359px) { .dl-it > summary { grid-template-columns: 88px 1fr 13px; } .dl-n { grid-column: 2; } .dl-it .dl-more { padding-left: 0; } }
+
 @media print {
   :root { --bg: #fff !important; --surface: #fff !important; --ink: #000 !important; --ink-2: #333 !important; --line: #999 !important; }
   .topbar, .tabbar, .toast, .lt-dot, .btn-row, .seg, .icon-btn, .check, .skip { display: none !important; }
   body { padding: 0; font-size: 12pt; }
   .large-title { margin: 0 0 8pt; padding: 0; opacity: 1 !important; transform: none !important; }
+  .dl details > *:not(summary), .dl > *:not(summary) { display: block !important; }
   .item details > *:not(summary) { display: block !important; }
   .item { break-inside: avoid; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }

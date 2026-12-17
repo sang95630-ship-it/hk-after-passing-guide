@@ -98,7 +98,7 @@
     var scId = params.s || load(KEY.scenario, 'all');
     if (params.s) save(KEY.scenario, scId);
     var scs = [{ id: 'all', label: '全部' }].concat(D.steps.meta.scenarios);
-    var html = '<h1>步驟時間線</h1><div class="seg" role="group" aria-label="按情況篩選">' +
+    var html = '<h1>步驟時間線</h1>' + dlCardHtml() + '<div class="seg" role="group" aria-label="按情況篩選">' +
       scs.map(function (s) { return '<button type="button" data-sc="' + s.id + '" aria-pressed="' + (s.id === scId) + '">' + esc(s.label) + '</button>'; }).join('') +
       '</div><div class="btn-row"><button type="button" class="btn secondary" data-act="expand">全部展開</button><button type="button" class="btn secondary" data-act="print">列印</button><button type="button" class="btn secondary" data-act="reset">清除剔選</button></div>' +
       '<ol class="timeline">';
@@ -118,12 +118,101 @@
     var scLabels = (i.scenarios || []).map(function (id) { var s = D.steps.meta.scenarios.filter(function (x) { return x.id === id; })[0]; return s ? '<span class="tag">' + esc(s.label) + '</span>' : ''; }).join('');
     return '<div class="item' + (done ? ' done' : '') + '" id="item-' + i.id + '"><div class="item-row">' +
       '<label class="check"><input type="checkbox" data-check="' + i.id + '"' + (done ? ' checked' : '') + ' aria-label="標示已完成：' + esc(i.title) + '"></label>' +
-      '<details><summary><span class="t">' + esc(i.title) + ' ' + statusBadge(i.status) + '</span></summary><div class="item-body">' +
+      '<details><summary><span class="t">' + esc(i.title) + ' ' + statusBadge(i.status) + (dlFor(i.id) ? '<span class="dl-slot" data-dl="' + i.id + '">' + chipHtml(i.id) + '</span>' : '') + '</span></summary><div class="item-body">' +
       (scLabels ? '<div class="tags">' + scLabels + '</div>' : '') +
       '<p>' + esc(i.text) + '</p>' +
       (i.points && i.points.length ? '<ul>' + i.points.map(function (pt) { return '<li>' + esc(pt) + '</li>'; }).join('') + '</ul>' : '') +
       (i.pendingNote ? '<p class="notice small">待核實：' + esc(i.pendingNote) + '</p>' : '') +
       sourcesHtml(i.sources, i.verifiedAt) + '</div></details></div></div>';
+  }
+
+  // ---------- deadlines from the date of death (stored on this device only) ----------
+  KEY.death = 'hkapg.deathDate'; KEY.dlOpen = 'hkapg.dlOpen';
+  var WD = '日一二三四五六';
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseYmd(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]); return d.getMonth() === +m[2] - 1 ? d : null;
+  }
+  function todayDate() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  // Cap 1 s.71: the day of death is excluded; a month is a calendar month (clamped to month end)
+  function addPeriod(base, n, unit) {
+    if (unit === 'm') {
+      var y = base.getFullYear(), m = base.getMonth() + n, last = new Date(y, m + 1, 0).getDate();
+      return new Date(y, m, Math.min(base.getDate(), last));
+    }
+    return new Date(base.getFullYear(), base.getMonth(), base.getDate() + n);
+  }
+  function isHoliday(d) { return d.getDay() === 0 || D.steps.deadlines.holidays.indexOf(ymd(d)) >= 0; }
+  function holidayKnown(d) { var v = ymd(d), L = D.steps.deadlines; return v >= L.holidaysFrom && v <= L.holidaysTo; }
+  function md(d, withYear) { return (withYear ? d.getFullYear() + '年' : '') + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+  function wd(d) { return '星期' + WD[d.getDay()]; }
+  function deathDate() { return parseYmd(load(KEY.death, '')); }
+  function dlFor(id) { return D.steps.deadlines.items.filter(function (x) { return x.step === id; })[0]; }
+  function dlCalc(x, death) {
+    var due = addPeriod(death, x.n, x.unit), ext = null, unknown = false;
+    if (x.law) {
+      var e = due; while (isHoliday(e)) e = addPeriod(e, 1, 'd');
+      if (+e !== +due) ext = e;
+      unknown = !holidayKnown(due) || (ext && !holidayKnown(ext));
+    }
+    return { x: x, due: due, ext: ext, unknown: unknown, left: Math.round((due - todayDate()) / 864e5) };
+  }
+  function leftText(r) {
+    if (r.x.start) return r.left > 0 ? r.left + ' 日後' : r.left === 0 ? '今日開始' : '已開始';
+    return r.left > 0 ? '尚餘 ' + r.left + ' 日' : r.left === 0 ? '今日到期' : '已過';
+  }
+  function rowClass(r) { return r.left < 0 ? 'past' : r.left <= 7 ? 'soon' : ''; }
+  function chipHtml(id) {
+    var death = deathDate(), x = dlFor(id); if (!death || !x) return '';
+    var r = dlCalc(x, death), y = r.due.getFullYear() !== todayDate().getFullYear();
+    return '<span class="dl-chip ' + rowClass(r) + '">' + (x.start ? '開始收費 ' : '限期 ') + md(r.due, y) + '（' + wd(r.due) + '）・' + leftText(r) + '</span>';
+  }
+  function dlRowsHtml(death) {
+    var ty = todayDate().getFullYear();
+    return '<ul class="dl-list">' + D.steps.deadlines.items.map(function (x) { return dlCalc(x, death); })
+      .sort(function (a, b) { return a.due - b.due; }).map(function (r) {
+        var x = r.x;
+        return '<li class="' + rowClass(r) + '"><details class="dl-it"><summary>' +
+          '<span class="dl-d">' + md(r.due) + '<small>' + (r.due.getFullYear() !== ty ? r.due.getFullYear() + '・' : '') + wd(r.due) + '</small></span>' +
+          '<span class="dl-t">' + esc(x.label) + '</span><span class="dl-n">' + leftText(r) + '</span></summary>' +
+          '<div class="dl-more"><p>' + esc(x.basis) + '</p>' +
+          (r.ext ? '<p>最後一天是公眾假日，按法例可順延至 ' + md(r.ext, r.ext.getFullYear() !== ty) + '（' + wd(r.ext) + '）。建議在原定日子前辦妥。</p>' : '') +
+          (r.unknown ? '<p>未有該年公眾假期資料，只按星期日計算順延。</p>' : '') +
+          (x.law || x.start ? '' : '<p>部門未有說明計法及遇假日的安排，請向有關部門確認。</p>') +
+          '<button type="button" class="link-btn" data-goto="' + x.step + '">前往步驟</button></div></details></li>';
+      }).join('') + '</ul>';
+  }
+  function dlSubText(death) {
+    if (!death) return '輸入離世日期，計算各項限期';
+    var next = D.steps.deadlines.items.map(function (x) { return dlCalc(x, death); })
+      .filter(function (r) { return r.left >= 0 && !r.x.start; }).sort(function (a, b) { return a.due - b.due; })[0];
+    return next ? '下一個：' + md(next.due) + '（' + wd(next.due) + '）' + next.x.label : '列出的限期已全部過去';
+  }
+  function dlCardHtml() {
+    var death = deathDate(), L = D.steps.deadlines, open = load(KEY.dlOpen, true);
+    return '<details class="dl" id="dl"' + (open ? ' open' : '') + '><summary><span class="t">重要日子<span class="dl-sub" id="dlSub">' + esc(dlSubText(death)) + '</span></span></summary>' +
+      '<div class="dl-body"><div class="dl-row"><label for="deathDate">離世日期</label>' +
+      '<input type="date" id="deathDate" max="' + ymd(todayDate()) + '" value="' + (death ? ymd(death) : '') + '">' +
+      '<span class="dl-wd" id="dlWd">' + (death ? wd(death) : '') + '</span>' +
+      '<button type="button" class="btn secondary dl-clear" data-act="dlclear"' + (death ? '' : ' hidden') + '>清除</button></div>' +
+      '<div id="dlList">' + (death ? dlRowsHtml(death) : '') + '</div>' +
+      '<details class="dl-rule"><summary>計法及注意事項</summary><div class="dl-more"><p>' + esc(L.rule) + '</p>' + sourcesHtml(L.sources, L.verifiedAt) + '</div></details>' +
+      '<p class="small muted">離世日期只存於本機，不會上傳。日子僅供參考，以有關部門通知為準。</p></div></details>';
+  }
+  function dlRefresh() {
+    var death = deathDate(), g = function (id) { return document.getElementById(id); };
+    if (!g('dl')) return;
+    g('dlSub').textContent = dlSubText(death);
+    g('dlWd').textContent = death ? wd(death) : '';
+    g('dlList').innerHTML = death ? dlRowsHtml(death) : '';
+    app.querySelector('[data-act="dlclear"]').hidden = !death;
+    app.querySelectorAll('.dl-slot').forEach(function (el) { el.innerHTML = chipHtml(el.dataset.dl); });
+  }
+  function setDeathDate(v) {
+    if (v) save(KEY.death, v); else { try { localStorage.removeItem(KEY.death); } catch (e) { /* ignore */ } }
+    dlRefresh();
   }
 
   function originQuery() {
@@ -314,27 +403,47 @@
   // Smooth open/close for <details>: animate height (interruptible) and fade the body
   var reduceMotion = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: true };
   var EASE = 'cubic-bezier(.32, .72, 0, 1)';
-  function toggleDetails(d) {
-    var closing = d.classList.contains('closing'), opening = !d.open || closing;
-    var start = d.getBoundingClientRect().height;
+  function stopAnim(d) {
     if (d._anim) { d._anim.cancel(); d._anim = null; }
     if (d._fade) { d._fade.cancel(); d._fade = null; }
+  }
+  function reveal(d, h) {
+    var r = d.getBoundingClientRect(), tb = tabbar.getBoundingClientRect();
+    var bottom = tb.top > innerHeight / 2 ? tb.top - 12 : innerHeight - 12;
+    var over = r.top + h - bottom, room = r.top - 88;
+    if (over > 4 && room > 4) window.scrollBy({ top: Math.min(over, room), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  }
+  function toggleDetails(d) {
+    // An ancestor still animating would clip this one: let it finish first
+    var anc = d.parentElement && d.parentElement.closest('details');
+    if (anc && anc._anim) anc._anim.finish();
+    var closing = d.classList.contains('closing'), opening = !d.open || closing;
+    var start = d.getBoundingClientRect().height;
+    stopAnim(d);
     d.classList.toggle('closing', !opening);
     if (opening) d.open = true;
     var sum = d.querySelector('summary'), body = sum.nextElementSibling;
     var end = opening ? d.getBoundingClientRect().height : sum.getBoundingClientRect().height;
     var dur = Math.round(Math.min(420, Math.max(220, 180 + Math.abs(end - start) * 0.35)));
-    d.style.overflow = 'hidden';
+    d.style.overflow = 'hidden'; d.style.willChange = 'height';
+    if (body) body.style.willChange = 'opacity, transform';
     var anim = d._anim = d.animate({ height: [start + 'px', end + 'px'] }, { duration: dur, easing: EASE });
     if (body) d._fade = body.animate(opening
       ? { opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }
       : { opacity: [1, 0], transform: ['none', 'translateY(-6px)'] },
       { duration: opening ? dur : Math.round(dur * 0.6), easing: EASE, fill: 'forwards' });
+    var cleanup = function () {
+      d.style.overflow = ''; d.style.willChange = ''; if (body) body.style.willChange = '';
+    };
+    anim.oncancel = cleanup;
     anim.onfinish = function () {
       if (!opening) { d.open = false; d.classList.remove('closing'); }
       if (d._fade) { d._fade.cancel(); d._fade = null; }
-      d.style.overflow = ''; d._anim = null;
+      cleanup(); d._anim = null;
     };
+    // Bring newly opened content into view, without pushing its heading under the top bar.
+    // Near the page end the scroll is capped by the current page height, so check again when done.
+    if (opening) { reveal(d, end); anim.addEventListener('finish', function () { reveal(d, d.getBoundingClientRect().height); }); }
   }
   app.addEventListener('click', function (e) {
     var sum = e.target.closest('summary');
@@ -342,6 +451,7 @@
     e.preventDefault();
     toggleDetails(sum.parentElement);
   });
+  app.addEventListener('toggle', function (e) { if (e.target.id === 'dl') save(KEY.dlOpen, e.target.open); }, true);
   app.addEventListener('change', function (e) {
     var t = e.target;
     if (t.dataset.check) {
@@ -353,6 +463,10 @@
       applyMode(t.value); toast(t.value === 'dark' ? '深色模式' : t.value === 'light' ? '淺色模式' : '跟隨系統');
     } else if (t.name === 'palette') {
       applyPalette(t.value); save(KEY.palette, t.value); toast('色調：' + findPalette(t.value).name);
+    } else if (t.id === 'deathDate') {
+      var dv = parseYmd(t.value);
+      if (t.value && (!dv || dv > todayDate())) { toast('離世日期不能遲於今日'); t.value = deathDate() ? ymd(deathDate()) : ''; return; }
+      setDeathDate(dv ? ymd(dv) : '');
     } else if (t.id === 'origin') {
       save(KEY.origin, t.value);
       var w = document.getElementById('customWrap'); if (w) w.hidden = t.value !== 'custom';
@@ -368,8 +482,15 @@
     if (b.dataset.sc) { save(KEY.scenario, b.dataset.sc); location.hash = '#/steps'; render(); }
     else if (b.dataset.copy) copy(b.dataset.copy, '已複製地址');
     else if (b.dataset.copytpl) copy(D.steps.templates[+b.dataset.copytpl].body, '已複製範本');
-    else if (b.dataset.act === 'expand') { var ds = app.querySelectorAll('details'), open = !ds[0] || !ds[0].open; ds.forEach(function (d) { if (d._anim) { d._anim.cancel(); d._anim = null; } if (d._fade) { d._fade.cancel(); d._fade = null; } d.classList.remove('closing'); d.style.overflow = ''; d.open = open; }); b.textContent = open ? '全部收起' : '全部展開'; }
+    else if (b.dataset.act === 'expand') { var ds = app.querySelectorAll('.timeline details'), open = !ds[0] || !ds[0].open; ds.forEach(function (d) { if (d._anim) { d._anim.cancel(); d._anim = null; } if (d._fade) { d._fade.cancel(); d._fade = null; } d.classList.remove('closing'); d.style.overflow = ''; d.open = open; }); b.textContent = open ? '全部收起' : '全部展開'; }
     else if (b.dataset.act === 'print') window.print();
+    else if (b.dataset.act === 'dlclear') { var di = document.getElementById('deathDate'); if (di) di.value = ''; setDeathDate(''); toast('已清除離世日期'); }
+    else if (b.dataset.goto) {
+      var it = document.getElementById('item-' + b.dataset.goto);
+      if (!it) { save(KEY.scenario, 'all'); location.hash = '#/steps?s=all&open=' + b.dataset.goto; return; }
+      var idt = it.querySelector('details'); if (idt && !idt.open) idt.open = true;
+      it.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    }
     else if (b.dataset.act === 'reset') { if (window.confirm('確定清除所有剔選？')) { checks = {}; save(KEY.checks, checks); render(); toast('已清除'); } }
   });
   function refreshDir() {
