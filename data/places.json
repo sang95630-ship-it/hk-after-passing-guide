@@ -314,9 +314,9 @@
       "notes": [
         "場內車位有限，食環署呼籲盡量乘公共巴士。駕車拜祭須於到訪前 1 至 14 日網上預約。",
         "K52A 班次及車費以港鐵最新公布為準；清明、重陽期間會延長服務及加密班次，實施特別交通安排期間不停輕鐵屯門站。",
-        "公眾龕位抽籤不成功者，會自動編配此處龕位。"
+        "申請公眾龕位時，如所選靈灰安置所名額不足而未獲編配，食環署會自動編配此處龕位，申請人可自行決定是否接受。"
       ],
-      "sources": ["fehd_tt_vehicle", "fehd_garden", "fehd_garden_en", "fehd_intro", "mtr_k52a_route", "mtr_k52a", "mtr_bus_fare_2024", "mtr_bus"],
+      "sources": ["fehd_tt_vehicle", "fehd_garden", "fehd_garden_en", "fehd_intro", "mtr_k52a_route", "mtr_k52a", "mtr_bus_fare_2024", "mtr_bus", "gia_20260731"],
       "verifiedAt": "2026-12-12"
     },
     {

@@ -36,13 +36,14 @@ const age = (d) => Math.floor((now - Date.parse(d + 'T00:00:00+08:00')) / 864e5)
 
 // Hosts behind a bot challenge (e.g. Cloudflare) that refuse automated checks with 403/503.
 // Each URL on these hosts must be opened by a person in a normal browser; record the date here.
-// Only 403/503 are excused: any other status (e.g. 404) still fails.
+// Only 202 (captcha page), 403 and 503 are excused: any other status (e.g. 404) still fails.
 const BOT_PROTECTED = {
   'education.ia.org.hk': { reason: 'Cloudflare challenge', manuallyVerified: '2026-12-12' },
   'www.ia.org.hk': { reason: 'Cloudflare challenge', manuallyVerified: '2026-12-12' },
+  'memorialpark.hk': { reason: 'SiteGround captcha (202)', manuallyVerified: '2026-12-17' },
 };
 const botHost = (u) => BOT_PROTECTED[new URL(u).hostname];
-const excused = results.filter((r) => r.status !== 200 && (r.status === 403 || r.status === 503) && botHost(r.url));
+const excused = results.filter((r) => r.status !== 200 && [202, 403, 503].includes(r.status) && botHost(r.url));
 const bad = results.filter((r) => r.status !== 200 && !excused.includes(r));
 console.log(`Checked ${results.length} URLs: ${results.length - bad.length - excused.length} OK, ${excused.length} bot-protected (manually verified), ${bad.length} not 200`);
 bad.forEach((r) => console.log(`  [${r.status}] ${r.url}`));

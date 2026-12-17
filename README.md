@@ -27,6 +27,7 @@ assets/icons/            圖示（icon.svg 為原稿；PNG 由 SVG 轉出）
 data/steps.json          程序（階段→項目）、FAQ、文件清單、通知信範本、祭祀與習俗（rites）
 data/places.json         地點、出發點、交通
 data/sources.json        官方來源（id → org / title / url / verifiedAt）
+data/evidence.json       覆核紀錄：每項內容的來源、原文摘錄及覆核結果（網站不載入）
 sw.js                    Service Worker（離線快取）
 manifest.webmanifest     PWA 設定
 scripts/check-links.mjs  連結及核實日期檢查
@@ -48,6 +49,7 @@ scripts/check-links.mjs  連結及核實日期檢查
      計法按《釋義及通則條例》第 71 條：離世當日不計；月份無對應日子時取該月最後一日。主要日子一律顯示未順延的原定日子。
      `holidays` 為公眾假期（不含星期日，星期日由程式另計），取自 1823 公眾假期資料，`holidaysTo` 為資料涵蓋的最後一天；**每年須加入下一年的假期**並更新 `holidaysTo`，超出範圍時頁面只按星期日計算順延並註明。
    - 來源互相矛盾時，兩者並列寫入，不要自行取捨；無法核實的寫「待核實」。
+   - 覆核紀錄：`data/evidence.json` 記錄每項內容（`claims[]`：`id`、`claim`、`sources`、`evidence`〔來源 id 及原文摘錄；`method: image` 表示以圖像閱讀〕、`result`、`note`、`checkedAt`）。`result`：`consistent` 與來源一致、`changed` 來源已更新並已改正、`conflict` 來源矛盾並列、`pending` 待核實、`unverifiable` 該次未能重新存取來源。修改內容後，請同步更新對應紀錄；全站覆核時整份重建。摘錄不得包含個人資料（私人手提電話、職員姓名）。
 4. **更新日期**：修改 `data/steps.json` 的 `meta.lastVerified`（顯示於頁頂）。
 5. **離線快取**：任何檔案有改動，都要把 `sw.js` 的 `VERSION` 加 1（例如 `hkapg-v22` → `hkapg-v23`），否則已安裝的手機可能繼續顯示舊版。新增需要離線使用的檔案時，同時加入 `SHELL` 清單。
 6. **檢查**：
@@ -55,7 +57,7 @@ scripts/check-links.mjs  連結及核實日期檢查
    node scripts/check-links.mjs
    ```
    會檢查所有 URL 是否 HTTP 200，列出超過 90 日未核實的項目及所有「待核實」項目（Node 18 或以上）。
-   有防機械人保護（例如 Cloudflare）的網站會回應 403，可在 `scripts/check-links.mjs` 的 `BOT_PROTECTED` 加入主機名稱及人手核實日期；人手核實超過 90 日會再次列為失敗。
+   有防機械人保護（例如 Cloudflare、SiteGround captcha）的網站會回應 403 或 202，可在 `scripts/check-links.mjs` 的 `BOT_PROTECTED` 加入主機名稱及人手核實日期；人手核實超過 90 日會再次列為失敗。
 
 ## 本機預覽
 ```bash

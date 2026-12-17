@@ -3,265 +3,265 @@
     "org": "入境事務處",
     "title": "辦理死亡登記",
     "url": "https://www.immd.gov.hk/hkt/services/birth-death/Registering_a_death.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "immd_offices": {
     "org": "入境事務處",
     "title": "死亡登記處地址及辦公時間",
     "url": "https://www.immd.gov.hk/hkt/contactus/death.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "immd_offices_en": {
     "org": "Immigration Department",
     "title": "Deaths Registries",
     "url": "https://www.immd.gov.hk/eng/contactus/death.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "immd_rop35a": {
     "org": "入境事務處",
     "title": "交回死者身份證通知書（ROP 35a）",
     "url": "https://www.immd.gov.hk/hkt/services/hkid/rop35a.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gov_online_reg": {
     "org": "香港政府一站通",
     "title": "網上辦理死亡登記",
     "url": "https://www.gov.hk/tc/residents/immigration/bdmreg/onlinedeathregistration.htm",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gov_bereaved": {
     "org": "香港政府一站通",
     "title": "為離世者親屬提供的服務及支援",
     "url": "https://www.gov.hk/tc/residents/immigration/bdmreg/death/serviceforbereaved.htm",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_booklet": {
     "org": "食物環境衞生署",
     "title": "《辦理身後事須知》小冊子（06/2026 版）",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/after-death_arrangements_c.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gb_step1": {
     "org": "食物環境衞生署",
     "title": "身後事安排專題網站：第一步 親人離世須知",
     "url": "https://www.greenburial.gov.hk/afterdeatharrangements/tc/step1/index.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gb_step2": {
     "org": "食物環境衞生署",
     "title": "身後事安排專題網站：第二步 安排喪禮",
     "url": "https://www.greenburial.gov.hk/afterdeatharrangements/tc/step2/index.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gb_cremation": {
     "org": "食物環境衞生署",
     "title": "身後事安排專題網站：火葬服務",
     "url": "https://www.greenburial.gov.hk/afterdeatharrangements/tc/step3/cremation-services.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gb_disposal": {
     "org": "食物環境衞生署",
     "title": "身後事安排專題網站：處理骨灰",
     "url": "https://www.greenburial.gov.hk/afterdeatharrangements/tc/step4/disposal.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_intro": {
     "org": "食物環境衞生署",
     "title": "墳場及火葬場：服務簡介及場地資訊",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/introduction.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_intro_en": {
     "org": "FEHD",
     "title": "Cemeteries and Crematoria: Introduction",
     "url": "https://www.fehd.gov.hk/english/cc/introduction.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_booking": {
     "org": "食物環境衞生署",
     "title": "預約火葬服務",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/booking.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_crem_status": {
     "org": "食物環境衞生署",
     "title": "火葬場預訂情況",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/ccstatus/CREIDCHI.HTML",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_niche_app": {
     "org": "食物環境衞生署",
     "title": "申請編配骨灰龕位（資格）",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/application.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_niche_monthly": {
     "org": "食物環境衞生署",
     "title": "每月編配可續期骨灰龕位（和合石第六期、哥連臣角新廈、石門、曾咀）",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/newniche_monthly/index.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gia_20260731": {
     "org": "政府新聞公報",
     "title": "食環署明日起實施公眾骨灰龕位全新每月編配安排（2026-07-31）",
     "url": "https://www.info.gov.hk/gia/general/202607/31/P2026073100232.htm",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_charges": {
     "org": "食物環境衞生署",
     "title": "墳場及火葬場服務收費一覽表",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/info_charge.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_garden": {
     "org": "食物環境衞生署",
     "title": "免費在紀念花園撒放骨灰",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/ashes.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_garden_en": {
     "org": "FEHD",
     "title": "Charge-free Scattering of Cremated Ashes in Gardens of Remembrance",
     "url": "https://www.fehd.gov.hk/english/cc/ashes.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_sea": {
     "org": "食物環境衞生署",
     "title": "在香港水域撒放骨灰",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/ashes_in_water.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_lfp": {
     "org": "食物環境衞生署",
     "title": "持牌殯儀館處所名單（PDF）",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/lfp.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_tt_vehicle": {
     "org": "食物環境衞生署",
     "title": "曾咀靈灰安置所交通安排（2024-05-20 公告）",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/notice_tsangtsui_vehicle.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_ccsp": {
     "org": "食物環境衞生署",
     "title": "墳場及火葬場服務平台（網上申請）",
     "url": "https://app.fehd.gov.hk/ccsp/?lang=zh_HK",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "pclb_register": {
     "org": "私營骨灰安置所發牌委員會",
     "title": "私營骨灰安置所登記冊",
     "url": "https://www.fehd.gov.hk/pclb/tc_chi/list_pc_registration_part1.php",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gov_dir_whs": {
     "org": "政府電話簿",
     "title": "和合石火葬場",
     "url": "https://tel.directory.gov.hk/0270000181_CHI.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "tmh_contact": {
     "org": "屯門醫院（醫管局）",
     "title": "聯絡我們",
     "url": "https://www3.ha.org.hk/tmh/ch/others/contact.asp",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "tmh_mortuary": {
     "org": "屯門醫院（醫管局）",
     "title": "殮房服務（收費）",
     "url": "https://www3.ha.org.hk/tmh/ch/patients_visitors/01_10.asp",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "tmh_reach": {
     "org": "屯門醫院（醫管局）",
     "title": "尋找我們（地址及交通）",
     "url": "https://www3.ha.org.hk/tmh/ch/patients_visitors/01_11.asp",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "jud_probate": {
     "org": "司法機構",
     "title": "遺產承辦處",
     "url": "https://www.judiciary.hk/zh/court_services_facilities/probate.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "jud_probate_en": {
     "org": "Judiciary",
     "title": "Probate Registry",
     "url": "https://www.judiciary.hk/en/court_services_facilities/probate.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "jud_coroner": {
     "org": "司法機構",
     "title": "死因裁判法庭小冊子（PDF）",
     "url": "https://www.judiciary.hk/doc/en/court_services_facilities/cor.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "had_estates": {
     "org": "民政事務總署",
     "title": "遺產受益人支援服務",
     "url": "https://www.had.gov.hk/tc/public_services/estates.htm",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mpfa_withdrawal": {
     "org": "積金局",
     "title": "提早提取強積金（包括死亡）",
     "url": "https://www.mpfa.org.hk/mpf-system/withdrawal-of-mpf/early-withdrawal",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "ird_executor": {
     "org": "稅務局",
     "title": "遺囑執行人",
     "url": "https://www.ird.gov.hk/chi/tax/ind_exe.htm",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "td_vehicle": {
     "org": "運輸署",
     "title": "取消車輛登記（包括已逝世登記車主）",
     "url": "https://www.td.gov.hk/tc/public_services/licences_and_permits/dispose_your_unwanted_vehicles_properly/index.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "td_taxi": {
     "org": "運輸署",
     "title": "的士收費",
     "url": "https://www.td.gov.hk/tc/transport_in_hong_kong/public_transport/taxi/taxi_fare_of_hong_kong/index.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "hd_tenancy": {
     "org": "香港房屋委員會",
     "title": "戶籍資料變更（刪除家庭成員、批出新租約）",
     "url": "https://www.housingauthority.gov.hk/tc/public-housing/tenancy-matters/changes-of-household-particulars/index.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "swd_ssa": {
     "org": "社會福利署",
     "title": "公共福利金計劃",
     "url": "https://www.swd.gov.hk/tc/pubsvc/socsecu/ssallowance/",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "swd_family": {
     "org": "社會福利署",
     "title": "家庭及兒童福利服務",
     "url": "https://www.swd.gov.hk/tc/pubsvc/family/",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "swd_home": {
     "org": "社會福利署",
     "title": "社會福利署主頁（熱線 2343 2255）",
     "url": "https://www.swd.gov.hk/tc/",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "labour_eo_guide": {
     "org": "勞工處",
     "title": "《僱傭條例》簡明指南（PDF）",
     "url": "https://www.labour.gov.hk/tc/public/pdf/wcp/ConciseGuide/EO_guide_full.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_k52a": {
     "org": "港鐵公司",
     "title": "港鐵開辦 K52A 號巴士路綫（2021 新聞稿，PDF）",
     "url": "https://www.mtr.com.hk/archive/corporate/en/press_release/PR-21-059-C.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_bus_fare_2024": {
     "org": "港鐵公司",
@@ -273,7 +273,7 @@
     "org": "港鐵公司",
     "title": "輕鐵及巴士服務",
     "url": "https://www.mtr.com.hk/ch/customer/services/lt_bus_index.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "csb_circular_2_2024": {
     "org": "公務員事務局",
@@ -285,187 +285,187 @@
     "org": "公務員事務局",
     "title": "立法會文件：為政府僱員提供家庭友善僱傭措施的最新情況（2025-05-19）",
     "url": "https://www.csb.gov.hk/tc_chi/info/files/0519_PanelPaper_ItemIII_c.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "csb_panel_202601": {
     "org": "公務員事務局",
     "title": "立法會文件：政策簡報會（2026-01-27，第 45 段：恩恤假擴展至兄弟姊妹）",
     "url": "https://www.csb.gov.hk/tc_chi/info/files/20260127_PSPanelBriefing_c.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "swd_cssa_guide": {
     "org": "社會福利署",
     "title": "綜合社會保障援助指引（網上版，2026 年 10 月）",
     "url": "https://www.swd.gov.hk/storage/asset/section/246/tc/CSSAG102026(Chi).pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "swd_ssa_notes": {
     "org": "社會福利署",
     "title": "公共福利金計劃申請指引（SWD675A，11/2026）",
     "url": "https://www.swd.gov.hk/storage/asset/section/105/tc/Online%20SWD675A_SSA%20Guidance%20Notes_Chi.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "twghs_fp_contact": {
     "org": "東華三院",
     "title": "萬國、鑽石山、寰宇殯儀館：聯絡我們",
     "url": "https://funeralservices.tungwahcsd.org/contact",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "twghs_fp_ifp": {
     "org": "東華三院",
     "title": "萬國殯儀館",
     "url": "https://funeralservices.tungwahcsd.org/international-funeral-parlour",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "twghs_fp_dh": {
     "org": "東華三院",
     "title": "鑽石山殯儀館",
     "url": "https://funeralservices.tungwahcsd.org/diamond-hill-funeral-parlour",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "twghs_fp_gfp": {
     "org": "東華三院",
     "title": "寰宇殯儀館",
     "url": "https://funeralservices.tungwahcsd.org/global-funeral-parlour",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "tmh_home_en": {
     "org": "醫院管理局",
     "title": "Tuen Mun Hospital（英文主頁：地址）",
     "url": "https://www3.ha.org.hk/tmh/en/",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "ha_tmh_details": {
     "org": "醫院管理局",
     "title": "屯門醫院：地址及聯絡資料",
     "url": "https://www.ha.org.hk/visitor/ha_hosp_details.asp?Content_ID=100173&Lang=CHIB5",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "tmh_release": {
     "org": "醫院管理局",
     "title": "屯門醫院：發放病人資料（醫療報告及記錄）",
     "url": "https://www3.ha.org.hk/tmh/ch/patients_visitors/01_07.asp",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "tmh_deceased_form": {
     "org": "醫院管理局",
     "title": "屯門醫院：親屬申請死者的醫療報告／醫療記錄／資料表格（2026 年 1 月）",
     "url": "https://www3.ha.org.hk/tmh/ch/patients_visitors/records/202601/TMH_0615-T-02.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "jud_contact": {
     "org": "司法機構",
     "title": "聯絡方法（各法院及登記處地址）",
     "url": "https://www.judiciary.hk/zh/about_us/contactus.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "archsd_ccn": {
     "org": "建築署",
     "title": "年報 2024 項目介紹：哥連臣角新廈靈灰安置所",
     "url": "https://www.archsd.gov.hk/archsd/html/report2024/tc/case-study/7.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "archsd_ccn_en": {
     "org": "Architectural Services Department",
     "title": "Annual Report 2024 case study: Cape Collinson-San Ha Columbarium",
     "url": "https://www.archsd.gov.hk/archsd/html/report2024/en/case-study/7.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gov_dir_whs_en": {
     "org": "Government Telephone Directory",
     "title": "Office of Crematoria - Wo Hop Shek Crematorium",
     "url": "https://tel.directory.gov.hk/0270000181_ENG.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gov_dir_fs": {
     "org": "政府電話簿",
     "title": "火葬場辦事處 - 富山火葬場",
     "url": "https://tel.directory.gov.hk/0270000180_CHI.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gov_dir_fs_en": {
     "org": "Government Telephone Directory",
     "title": "Office of Crematoria - Fu Shan Crematorium",
     "url": "https://tel.directory.gov.hk/0270000180_ENG.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gov_dir_kc": {
     "org": "政府電話簿",
     "title": "火葬場辦事處 - 葵涌火葬場",
     "url": "https://tel.directory.gov.hk/0270000179_CHI.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gov_dir_cc_island": {
     "org": "政府電話簿",
     "title": "墳場辦事處 - 長洲墳場及火葬場",
     "url": "https://tel.directory.gov.hk/0270000333_CHI.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_lfp_en": {
     "org": "Food and Environmental Hygiene Department",
     "title": "List of Licensed Funeral Parlours (PDF)",
     "url": "https://www.fehd.gov.hk/english/cc/lfp.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_map_huh": {
     "org": "港鐵",
     "title": "紅磡站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/huh.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_map_chw": {
     "org": "港鐵",
     "title": "柴灣站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/chw.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_map_fan": {
     "org": "港鐵",
     "title": "粉嶺站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/fan.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_map_taw": {
     "org": "港鐵",
     "title": "大圍站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/taw.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_map_shm": {
     "org": "港鐵",
     "title": "石門站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/shm.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_map_adm": {
     "org": "港鐵",
     "title": "金鐘站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/adm.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_map_nac": {
     "org": "港鐵",
     "title": "南昌站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/nac.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_map_ssp": {
     "org": "港鐵",
     "title": "深水埗站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/ssp.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_map_dih": {
     "org": "港鐵",
     "title": "鑽石山站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/dih.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_map_wts": {
     "org": "港鐵",
     "title": "黃大仙站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/wts.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_k52a_route": {
     "org": "港鐵",
@@ -477,31 +477,31 @@
     "org": "食物環境衞生署",
     "title": "設施位置資料（XML，中文）",
     "url": "https://www.fehd.gov.hk/tc_chi/map/fehd_map_c.xml",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_map_xml_en": {
     "org": "Food and Environmental Hygiene Department",
     "title": "Facility location data (XML, English)",
     "url": "https://www.fehd.gov.hk/english/map/fehd_map_e.xml",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_ccn_escalator": {
     "org": "食物環境衞生署",
     "title": "連接柴灣新廈街與哥連臣角新廈靈灰安置所的行人通道開放",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/notice_cape_collinson_san_ha_columbarium_escalator.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "gia_chungyeung2025": {
     "org": "政府新聞處",
     "title": "重陽節特別交通安排（2025-10-10，提及專線小巴 18M、64K）",
     "url": "https://www.info.gov.hk/gia/general/202510/10/P2025101000650.htm",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "td_contact": {
     "org": "運輸署",
     "title": "聯絡我們（牌照資料熱線 2804 2600）",
     "url": "https://www.td.gov.hk/tc/contact_us/index.html",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "hkab_deceased": {
     "org": "香港銀行公會",
@@ -513,25 +513,25 @@
     "org": "醫院管理局",
     "title": "屯門醫院：殮房服務收費豁免申請表（特別過渡安排，列明死亡文件辦事處地址）",
     "url": "https://www3.ha.org.hk/tmh/doc/Application%20Form%20of%20Fee%20Waiver%20for%20Mortuary%20Special%20Transitional%20Arrangement.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_map_kwh": {
     "org": "港鐵",
     "title": "葵興站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/kwh.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "mtr_map_kwf": {
     "org": "港鐵",
     "title": "葵芳站街道圖（PDF）",
     "url": "https://www.mtr.com.hk/archive/ch/services/maps/kwf.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "legco_ps_202403": {
     "org": "立法會",
     "title": "CB(4)302/2024(04) 號文件：公務員事務委員會（2024-03-18，第 11 段：婚假和恩恤假）",
     "url": "https://www.legco.gov.hk/yr2024/chinese/panels/ps/papers/ps20240318cb4-302-4-c.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "ia_edu_faq": {
     "org": "保險業監管局",
@@ -543,85 +543,85 @@
     "org": "入境事務處",
     "title": "辦理死亡登記單張（06/2024）",
     "url": "https://www.immd.gov.hk/pdf/Leaflet_HowtoApply_Death_TC_web.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "td_gmb_18m": {
     "org": "運輸署",
     "title": "專線小巴路線資料（開放數據）：港島 18M",
     "url": "https://data.etagmb.gov.hk/route/HKI/18M",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "td_gmb_64k": {
     "org": "運輸署",
     "title": "專線小巴路線資料（開放數據）：新界 64K",
     "url": "https://data.etagmb.gov.hk/route/NT/64K",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "td_gmb_33m": {
     "org": "運輸署",
     "title": "專線小巴路線資料（開放數據）：九龍 33M",
     "url": "https://data.etagmb.gov.hk/route/KLN/33M",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "csb_panel_202509": {
     "org": "公務員事務局",
     "title": "立法會文件：《行政長官 2025 年施政報告》公務員事務局的政策措施（2025-09-29，第 23 段：擴展恩恤假）",
     "url": "https://www.csb.gov.hk/tc_chi/info/files/20250929_Panel_c.pdf",
-    "verifiedAt": "2026-12-12"
+    "verifiedAt": "2026-12-17"
   },
   "twghs_pkg_dh": {
     "org": "東華三院",
     "title": "鑽石山殯儀館殯儀服務套裝（2026 年 10 月 1 日生效）",
     "url": "https://funeralservices.tungwahcsd.org/content/files/diamond-hill-funeral-parlour/DHFP%20funeral%20package%202026_1.pdf",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-17"
   },
   "twghs_pkg_cssa": {
     "org": "東華三院",
     "title": "綜援殮葬津貼套裝（2026 年 4 月 1 日生效）",
     "url": "https://funeralservices.tungwahcsd.org/content/files/CSSA%20Package/%E6%9D%B1%E8%8F%AF%E4%B8%89%E9%99%A2CSSA_2026.pdf",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-17"
   },
   "twghs_others": {
     "org": "東華三院",
     "title": "殯儀服務：其他配套（壽衣、祭品、紮作）",
     "url": "https://funeralservices.tungwahcsd.org/others",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-17"
   },
   "bowtie_rites": {
     "org": "Bowtie（保險公司，非官方）",
     "title": "殯儀服務及喪禮儀式收費",
     "url": "https://www.bowtie.com.hk/learn/%E6%AE%AF%E5%84%80%E6%9C%8D%E5%8B%99-%E9%82%8A%E9%96%93%E5%A5%BD-%E5%96%AA%E7%A6%AE%E5%84%80%E5%BC%8F-%E6%94%B6%E8%B2%BB/",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-17"
   },
   "sth_7th": {
     "org": "星島頭條（傳媒，非官方）",
     "title": "「頭七」路祭：紙紮舖談祭品",
     "url": "https://www.stheadline.com/voice-topics/3523205/",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-17"
   },
   "hk01_7th": {
     "org": "香港01（傳媒，非官方）",
     "title": "頭七回魂夜餐單",
     "url": "https://www.hk01.com/%E8%97%9D%E6%96%87%E4%B8%AD%E5%9C%8B/528327/",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-17"
   },
   "gia_cm_2022": {
     "org": "政府新聞處",
     "title": "食環署呼籲掃墓人士分散在清明節前後更長日子前往拜祭（2022）",
     "url": "https://www.info.gov.hk/gia/general/202203/15/P2022031500449.htm",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_tt_cm2026": {
     "org": "食物環境衞生署",
     "title": "2026 年清明節期間曾咀靈灰安置所交通及化寶爐特別安排",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/special_arrangements_at_tsang_tsui_columbarium_at_chingming.html",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-17"
   },
   "fehd_newniche2026": {
     "org": "食物環境衞生署",
     "title": "編配和合石第六期、哥連臣角新廈及石門靈灰安置所骨灰龕位",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/newniche2026/index.html",
-    "verifiedAt": "2026-12-13"
+    "verifiedAt": "2026-12-17"
   },
   "hk01_wake": {
     "org": "香港01（傳媒，非官方）",
