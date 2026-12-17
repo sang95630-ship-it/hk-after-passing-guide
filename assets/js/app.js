@@ -390,7 +390,7 @@
       return '<h1>祭祀與習俗</h1><p class="muted">' + esc(R.intro) + '</p>' +
         R.stages.map(function (g) {
           var ids = [], official = true;
-          g.items.forEach(function (i) { (i.sources || []).forEach(function (k) { if (ids.indexOf(k) < 0) ids.push(k); if (!/^(gia|fehd|twghs)_/.test(k)) official = false; }); });
+          g.items.forEach(function (i) { (i.sources || []).forEach(function (k) { if (ids.indexOf(k) < 0) ids.push(k); if (!/^(gia|fehd|twghs|fsd|ha)_/.test(k)) official = false; }); });
           return '<section class="card rite" id="rite-' + g.id + '"><h2>' + esc(g.title) + '</h2>' + (g.note ? '<p class="muted small">' + esc(g.note) + '</p>' : '') +
             '<ul class="rite-list">' + g.items.map(function (i) {
               return '<li><strong>' + esc(i.name) + '</strong>' + (i.status !== 'verified' ? ' ' + statusBadge(i.status) : '') + '<p>' + esc(i.text) + '</p></li>';

@@ -43,7 +43,7 @@ scripts/check-links.mjs  連結及核實日期檢查
      `places.json` 為人手排版（陣列寫成一行），請以局部文字替換修改，不要整份重新序列化。
    - 祭祀與習俗：`data/steps.json` → `rites.stages[].items[]`。欄位：`name`、`text`、`sources`、`status`：
      `verified`（有官方或機構來源）、`pending`（待核實）、`community`（只有傳媒或坊間說法，顯示「待核實・坊間說法」）、`conflict`（來源說法不一，於 `text` 並列兩方）。
-     段落的來源標題會自動判斷：來源 id 以 `gia_`、`fehd_`、`twghs_` 開頭以外的，標題會改為「參考來源（部分非官方）」。新增其他官方來源前綴時，需同步修改 `app.js` 內 `viewMore` 的 rites 部分（`/^(gia|fehd|twghs)_/`）。
+     段落的來源標題會自動判斷：來源 id 以 `gia_`、`fehd_`、`twghs_`、`fsd_`、`ha_` 開頭以外的，標題會改為「參考來源（部分非官方）」。新增其他官方來源前綴時，需同步修改 `app.js` 內 `viewMore` 的 rites 部分（`/^(gia|fehd|twghs|fsd|ha)_/`）。
    - 重要日子：`data/steps.json` → `deadlines`。`items[]` 欄位：`step`（對應步驟 id）、`label`、`n` 及 `unit`（`d` 日／`m` 公曆月）、`law`（法例期限才設 `true`：最後一天遇公眾假日會顯示順延日子）、`start`（「由該日開始」類，例如殮房收費）、`basis`（依據說明）。
      計法按《釋義及通則條例》第 71 條：離世當日不計；月份無對應日子時取該月最後一日。主要日子一律顯示未順延的原定日子。
      `holidays` 為公眾假期（不含星期日，星期日由程式另計），取自 1823 公眾假期資料，`holidaysTo` 為資料涵蓋的最後一天；**每年須加入下一年的假期**並更新 `holidaysTo`，超出範圍時頁面只按星期日計算順延並註明。

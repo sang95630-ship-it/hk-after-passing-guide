@@ -664,5 +664,35 @@
     "title": "2027 年公眾假期",
     "url": "https://www.gov.hk/tc/about/abouthk/holiday/2027.htm",
     "verifiedAt": "2026-12-17"
+  },
+  "ifuneral_faq": {
+    "org": "百善堂（持牌殮葬商，非官方）",
+    "title": "香港殯儀常見問題：第 11 題「門口蠟燭」有何意思？",
+    "url": "https://ifuneral.hk/faq/",
+    "verifiedAt": "2026-12-17"
+  },
+  "fsd_home_fire": {
+    "org": "消防處",
+    "title": "《家居防火守則》第 6 頁：燃燒香燭冥鏹（PDF）",
+    "url": "https://www.hkfsd.gov.hk/chi/source/safety/home_fire_safety.pdf",
+    "verifiedAt": "2026-12-17"
+  },
+  "ha_fire_tips": {
+    "org": "香港房屋委員會",
+    "title": "《安全須知》第 12 頁：焚燒香燭冥鏹（PDF）",
+    "url": "https://www.housingauthority.gov.hk/tc/common/pdf/about-us/community-engagement/safe-living/estate-fire-safety/Day-today-Precautions-Against-Fire.pdf",
+    "verifiedAt": "2026-12-17"
+  },
+  "ha_marking": {
+    "org": "香港房屋委員會",
+    "title": "屋邨管理扣分制（C 類扣 7 分：在屋邨公眾地方放置物品造成阻塞）（PDF）",
+    "url": "https://www.housingauthority.gov.hk/tc/common/pdf/about-us/policy-focus/policies-on-public-housing/B20/B20.pdf",
+    "verifiedAt": "2026-12-17"
+  },
+  "standard_candle": {
+    "org": "The Standard（傳媒，非官方）",
+    "title": "2026-01-21：大埔公屋門外的頭七蠟燭被管理處移走",
+    "url": "https://www.thestandard.com.hk/news/article/322223/Safety-concerns-or-overreaction-Mourning-candle-outside-Tai-Po-flat-removed-without-notice",
+    "verifiedAt": "2026-12-17"
   }
 }
