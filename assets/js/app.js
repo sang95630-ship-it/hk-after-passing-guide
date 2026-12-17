@@ -97,9 +97,9 @@
   function viewSteps(params) {
     var scId = params.s || load(KEY.scenario, 'all');
     if (params.s) save(KEY.scenario, scId);
-    var scs = [{ id: 'all', label: '全部' }].concat(D.steps.meta.scenarios);
-    var html = '<h1>步驟時間線</h1>' + dlCardHtml() + '<div class="seg" role="group" aria-label="按情況篩選">' +
-      scs.map(function (s) { return '<button type="button" data-sc="' + s.id + '" aria-pressed="' + (s.id === scId) + '">' + esc(s.label) + '</button>'; }).join('') +
+    var scs = [{ id: 'all', label: '全部情況', short: '全部' }].concat(D.steps.meta.scenarios);
+    var html = '<h1>步驟時間線</h1>' + dlCardHtml() + '<p class="scf-h" id="scfH">離世情況</p><div class="scf" role="group" aria-labelledby="scfH">' +
+      scs.map(function (s) { return '<button type="button" data-sc="' + s.id + '" aria-pressed="' + (s.id === scId) + '" aria-label="' + esc(s.label) + '">' + esc(s.short || s.label) + '</button>'; }).join('') +
       '</div><div class="btn-row"><button type="button" class="btn secondary" data-act="expand">全部展開</button><button type="button" class="btn secondary" data-act="print">列印</button><button type="button" class="btn secondary" data-act="reset">清除剔選</button></div>' +
       '<ol class="timeline">';
     D.steps.phases.forEach(function (p) {

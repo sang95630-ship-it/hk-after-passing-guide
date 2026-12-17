@@ -37,7 +37,7 @@ scripts/check-links.mjs  連結及核實日期檢查
 1. **核實**：到官方網頁（gov.hk、immd.gov.hk、fehd.gov.hk、ha.org.hk、judiciary.hk 等）確認內容。
 2. **來源**：在 `data/sources.json` 新增或更新來源，`verifiedAt` 寫核實當日（`YYYY-MM-DD`）。
 3. **內容**：
-   - 程序：`data/steps.json` → `phases[].items[]`。欄位：`id`、`title`、`scenarios`（`hospital`／`home`／`coroner`，`null` 代表全部適用）、`text`、`points`、`sources`（來源 id 陣列）、`verifiedAt`、`status`（`verified`／`partial`／`pending`）、`pendingNote`。
+   - 程序：`data/steps.json` → `phases[].items[]`。欄位：`id`、`title`、`scenarios`（`hospital`／`home`／`coroner`，`null` 代表全部適用；情境名稱在 `meta.scenarios`，`short` 為篩選列上的短標籤）、`text`、`points`、`sources`（來源 id 陣列）、`verifiedAt`、`status`（`verified`／`partial`／`pending`）、`pendingNote`。
    - 地點：`data/places.json` → `places[]`。未核實的地址或交通，設 `addrStatus`／`addrEnStatus`／`transportStatus` 為 `pending`；未有列出路線、只請用戶按「開啟公共交通路線」查詢的，設為 `unlisted`。
      `places.json` 為人手排版（陣列寫成一行），請以局部文字替換修改，不要整份重新序列化。
    - 祭祀與習俗：`data/steps.json` → `rites.stages[].items[]`。欄位：`name`、`text`、`sources`、`status`：

@@ -4,15 +4,18 @@
     "scenarios": [
       {
         "id": "hospital",
-        "label": "在醫院離世"
+        "label": "在醫院離世",
+        "short": "醫院"
       },
       {
         "id": "home",
-        "label": "在家離世"
+        "label": "在家離世",
+        "short": "家中"
       },
       {
         "id": "coroner",
-        "label": "突發或不明死因"
+        "label": "突發或不明死因",
+        "short": "突發／不明"
       }
     ]
   },
