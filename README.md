@@ -28,6 +28,7 @@ data/steps.json          程序（階段→項目）、FAQ、文件清單、通�
 data/places.json         地點、出發點、交通
 data/sources.json        官方來源（id → org / title / url / verifiedAt）
 data/evidence.json       覆核紀錄：每項內容的來源、原文摘錄及覆核結果（網站不載入）
+research/                專題研究紀錄（例如 hui-hun-ye.md／.json：回魂夜計法；網站不載入）
 sw.js                    Service Worker（離線快取）
 manifest.webmanifest     PWA 設定
 scripts/check-links.mjs  連結及核實日期檢查
