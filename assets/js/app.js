@@ -163,6 +163,20 @@
   function holidayKnown(d) { var v = ymd(d), L = D.steps.deadlines; return v >= L.holidaysFrom && v <= L.holidaysTo; }
   function md(d, withYear) { return (withYear ? d.getFullYear() + '年' : '') + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
   function wd(d) { return '星期' + WD[d.getDay()]; }
+  // Day stem-branch: unbroken 60-day cycle; 1970-01-01 was 辛巳 (index 17). Checked against GB/T 33661-2017 anchors and a 2026-27 almanac.
+  var GAN = '甲乙丙丁戊己庚辛壬癸', ZHI = '子丑寅卯辰巳午未申酉戌亥';
+  function dayGanzhi(d) {
+    var i = ((Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) + 17) % 60 + 60) % 60;
+    return GAN.charAt(i % 10) + ZHI.charAt(i % 12);
+  }
+  function gzText(d) { return d ? md(d, true) + '（' + wd(d) + '）：' + dayGanzhi(d) + '日' : '未輸入'; }
+  function gzToolHtml() {
+    var death = deathDate();
+    return '<div class="gz"><div class="dl-row"><label for="gzDate">離世日期</label>' +
+      '<input type="date" id="gzDate" class="date-in" max="' + ymd(todayDate()) + '" value="' + (death ? ymd(death) : '') + '"></div>' +
+      '<p class="gz-out" id="gzOut" aria-live="polite">' + esc(gzText(death)) + '</p>' +
+      '<p class="small muted">與「步驟」頁的離世日期共用，只存於本機，不會上傳。</p></div>';
+  }
   function deathDate() { return parseYmd(load(KEY.death, '')); }
   function dlFor(id) { return D.steps.deadlines.items.filter(function (x) { return x.step === id; })[0]; }
   function dlCalc(x, death) {
@@ -275,6 +289,9 @@
   function setDeathDate(v) {
     if (v) save(KEY.death, v); else { try { localStorage.removeItem(KEY.death); } catch (e) { /* ignore */ } }
     dlRefresh();
+    var gi = document.getElementById('gzDate'), go = document.getElementById('gzOut'), dd = deathDate();
+    if (gi) gi.value = dd ? ymd(dd) : '';
+    if (go) go.textContent = gzText(dd);
   }
 
   function originQuery() {
@@ -393,7 +410,7 @@
           g.items.forEach(function (i) { (i.sources || []).forEach(function (k) { if (ids.indexOf(k) < 0) ids.push(k); if (!/^(gia|fehd|twghs|fsd|ha)_/.test(k)) official = false; }); });
           return '<section class="card rite" id="rite-' + g.id + '"><h2>' + esc(g.title) + '</h2>' + (g.note ? '<p class="muted small">' + esc(g.note) + '</p>' : '') +
             '<ul class="rite-list">' + g.items.map(function (i) {
-              return '<li><strong>' + esc(i.name) + '</strong>' + (i.status !== 'verified' ? ' ' + statusBadge(i.status) : '') + '<p>' + esc(i.text) + '</p></li>';
+              return '<li><strong>' + esc(i.name) + '</strong>' + (i.status !== 'verified' ? ' ' + statusBadge(i.status) : '') + '<p>' + esc(i.text) + '</p>' + (i.tool === 'ganzhi' ? gzToolHtml() : '') + '</li>';
             }).join('') + '</ul>' + '<details class="src-fold"><summary><span class="t">' + (official ? '官方及機構參考' : '參考來源（部分非官方）') +
               '<span class="src-n">' + ids.length + ' 項・核實日期 ' + esc(R.verifiedAt) + '</span></span></summary>' + sourcesHtml(ids, null, null, true) + '</details></section>';
         }).join('');
@@ -526,7 +543,7 @@
       applyMode(t.value); toast(t.value === 'dark' ? '深色模式' : t.value === 'light' ? '淺色模式' : '跟隨系統');
     } else if (t.name === 'palette') {
       applyPalette(t.value); save(KEY.palette, t.value); toast('色調：' + findPalette(t.value).name);
-    } else if (t.id === 'deathDate') {
+    } else if (t.id === 'deathDate' || t.id === 'gzDate') {
       var dv = parseYmd(t.value);
       if (t.value && (!dv || dv > todayDate())) { toast('離世日期不能遲於今日'); t.value = deathDate() ? ymd(deathDate()) : ''; return; }
       setDeathDate(dv ? ymd(dv) : '');

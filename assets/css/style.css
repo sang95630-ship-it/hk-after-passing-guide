@@ -222,7 +222,7 @@ table.docs th { color: var(--ink-2); font-weight: 600; }
 .dl-body { padding: 0 16px 12px; }
 .dl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .dl-row label { width: 100%; font-size: .85rem; color: var(--ink-2); }
-#deathDate { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 6px 10px; }
+#deathDate, #gzDate { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 6px 10px; }
 .dl-wd { color: var(--ink-2); font-size: .92rem; }
 .dl-clear { margin-left: auto; min-height: 40px; }
 .dl-list { list-style: none; margin: 10px 0 0; padding: 0; }
@@ -346,6 +346,8 @@ table.docs th { color: var(--ink-2); font-weight: 600; }
 .rite-list li { padding: 10px 0; border-top: 1px solid var(--line); }
 .rite-list li:first-child { border-top: 0; padding-top: 2px; }
 .rite-list p { margin: 4px 0 0; }
+.gz { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.gz-out { font-weight: 700; font-size: 1.05rem; }
 
 /* Desktop layout: left navigation (>= 1024px), plus right rail (>= 1280px) */
 .rail { display: none; }

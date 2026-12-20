@@ -3844,6 +3844,41 @@
     {
       "id": "rite:seventh:2",
       "section": "rites",
+      "claim": "查離世當日的干支：師傅推算回魂夜時，會用到先人離世當日的干支。輸入離世日期，可查到當日干支，連同離世的確實時間交給主持師傅。本網站不代為推算回魂夜。",
+      "sources": [
+        "gbt_33661",
+        "tungshing_2026",
+        "tungshing_2027",
+        "hauyan_huihun"
+      ],
+      "evidence": [
+        {
+          "source": "gbt_33661",
+          "quote": "1912年（中華民國元年）2月18日（農曆壬子年正月初一日），以及1949年10月1日（農曆己丑年八月初十日），都是“甲子日”。",
+          "method": "經維基百科「干支」條引述 GB/T 33661-2017 第 6.3.2 節；網站算式對這兩日均得甲子"
+        },
+        {
+          "source": "tungshing_2026",
+          "quote": "2026-10-07|丙午年 八月廿七|甲寅|大溪水|執|青龍|吉|沖猴煞北",
+          "method": "逐日比對：網站算式與該頁 2026 年 364 日干支全部相同"
+        },
+        {
+          "source": "tungshing_2027",
+          "quote": "曆法：香港天文台 · 公眾假期：政府 1823 · 宜忌屬傳統民俗參考",
+          "method": "逐日比對：網站算式與該頁 2027 年 364 日干支全部相同"
+        },
+        {
+          "source": "hauyan_huihun",
+          "quote": "回魂時間係由喃嘸師傅利用先人死亡日期、時間計算出嚟。"
+        }
+      ],
+      "result": "consistent",
+      "note": "干支按連續六十日循環計算（1970-01-01 為辛巳）。只顯示離世當日干支，不推算回魂夜。研究紀錄見 research/hui-hun-ye-ganzhi.md。",
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "id": "rite:seventh:3",
+      "section": "rites",
       "claim": "其後各七：此後每七日為一個「七」，直至七七，即第四十九日。",
       "sources": [
         "mychistory_7th"
@@ -3858,7 +3893,7 @@
       "checkedAt": "2026-12-17"
     },
     {
-      "id": "rite:seventh:3",
+      "id": "rite:seventh:4",
       "section": "rites",
       "claim": "衣紙及香燭：有紙紮舖負責人表示可準備金銀衣紙、溪錢、往生錢及七言咒，或衣包、元寶及香燭。",
       "sources": [
@@ -3875,7 +3910,7 @@
       "checkedAt": "2026-12-17"
     },
     {
-      "id": "rite:seventh:4",
+      "id": "rite:seventh:5",
       "section": "rites",
       "claim": "紙蓮花：同一報道指可燒紙蓮花，最少 9 朵，最多 108 朵。",
       "sources": [
@@ -3893,7 +3928,7 @@
       "checkedAt": "2026-12-17"
     },
     {
-      "id": "rite:seventh:5",
+      "id": "rite:seventh:6",
       "section": "rites",
       "claim": "燒化次序：先點香燭，再燒金銀衣紙、溪錢及往生錢。",
       "sources": [
@@ -3910,7 +3945,7 @@
       "checkedAt": "2026-12-17"
     },
     {
-      "id": "rite:seventh:6",
+      "id": "rite:seventh:7",
       "section": "rites",
       "claim": "回魂夜飯菜：有殯葬服務提供「回魂速遞套餐」，於回魂夜前送到。",
       "sources": [
@@ -3926,7 +3961,7 @@
       "checkedAt": "2026-12-17"
     },
     {
-      "id": "rite:seventh:7",
+      "id": "rite:seventh:8",
       "section": "rites",
       "claim": "心意最重要：另一紙紮舖負責人表示，有心已經足夠，「清香一注」，最重要是心意。",
       "sources": [
@@ -8457,7 +8492,7 @@
     }
   ],
   "summary": {
-    "consistent": 358,
+    "consistent": 359,
     "unverifiable": 7,
     "pending": 3,
     "conflict": 2,

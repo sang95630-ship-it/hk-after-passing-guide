@@ -1018,6 +1018,18 @@
             ]
           },
           {
+            "name": "查離世當日的干支",
+            "text": "師傅推算回魂夜時，會用到先人離世當日的干支。輸入離世日期，可查到當日干支，連同離世的確實時間交給主持師傅。本網站不代為推算回魂夜。",
+            "status": "verified",
+            "tool": "ganzhi",
+            "sources": [
+              "gbt_33661",
+              "tungshing_2026",
+              "tungshing_2027",
+              "hauyan_huihun"
+            ]
+          },
+          {
             "name": "其後各七",
             "text": "此後每七日為一個「七」，直至七七，即第四十九日。",
             "status": "community",
