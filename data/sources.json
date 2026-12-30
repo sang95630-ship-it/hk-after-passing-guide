@@ -99,13 +99,31 @@
     "org": "食物環境衞生署",
     "title": "每月編配可續期骨灰龕位（和合石第六期、哥連臣角新廈、石門、曾咀）",
     "url": "https://www.fehd.gov.hk/tc_chi/cc/newniche_monthly/index.html",
-    "verifiedAt": "2026-12-17"
+    "verifiedAt": "2026-12-30"
   },
   "gia_20260731": {
     "org": "政府新聞公報",
     "title": "食環署明日起實施公眾骨灰龕位全新每月編配安排（2026-07-31）",
     "url": "https://www.info.gov.hk/gia/general/202607/31/P2026073100232.htm",
     "verifiedAt": "2026-12-17"
+  },
+  "gia_20260128": {
+    "org": "政府新聞公報",
+    "title": "立法會十三題：公眾骨灰龕位的編配（2026-01-28）",
+    "url": "https://www.info.gov.hk/gia/general/202601/28/P2026012800229.htm",
+    "verifiedAt": "2026-12-30"
+  },
+  "eeb_052_2025": {
+    "org": "食物環境衞生署",
+    "title": "審核 2025-26 年度開支預算答覆 EEB(F)052（PDF）",
+    "url": "https://www.fehd.gov.hk/tc_chi/legco/2025-26/EEB(F)052.pdf",
+    "verifiedAt": "2026-12-30"
+  },
+  "fehd_ballot_results": {
+    "org": "食物環境衞生署",
+    "title": "每月編配骨灰龕位：攪珠及電腦隨機抽籤完整紀錄",
+    "url": "https://www.fehd.gov.hk/tc_chi/cc/newniche_monthly/ballot_result.html",
+    "verifiedAt": "2026-12-30"
   },
   "fehd_charges": {
     "org": "食物環境衞生署",

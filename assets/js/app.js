@@ -63,6 +63,16 @@
     if (bare) return '<div class="sources bare"><ul>' + li + '</ul></div>';
     return '<div class="sources"><strong>' + (heading || '官方參考') + '</strong>' + (verifiedAt ? '（本項核實日期：' + esc(verifiedAt) + '）' : '') + '<ul>' + li + '</ul></div>';
   }
+  // Long FAQ answers keep their figures and sources in a nested fold
+  function faqFoldHtml(f) {
+    var x = f.fold;
+    return '<details class="src-fold"><summary><span class="t">' + esc(x.title) + '<span class="src-n">' + f.sources.length + ' 項來源・核實日期 ' + esc(f.verifiedAt) + '</span></span></summary><div>' +
+      x.tables.map(function (t) {
+        return '<table class="docs faq-num"><caption>' + esc(t.caption) + '</caption><thead><tr>' + t.head.map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          t.rows.map(function (r) { return '<tr>' + r.map(function (c, n) { return n ? '<td>' + esc(c) + '</td>' : '<th scope="row">' + esc(c) + '</th>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+      }).join('') +
+      '<ul class="faq-notes">' + x.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' + sourcesHtml(f.sources) + '</div></details>';
+  }
   function statusBadge(st) {
     if (st === 'pending') return '<span class="badge">待核實</span>';
     if (st === 'community') return '<span class="badge">待核實・坊間說法</span>';
@@ -383,7 +393,7 @@
   function viewMore(sub, params) {
     if (sub === 'faq') {
       return '<p><a href="#/more">‹ 更多</a></p><h1>常見問題</h1>' + D.steps.faq.map(function (f, n) {
-        return '<div class="item"><details' + (String(params.open) === String(n) ? ' open' : '') + ' id="faq-' + n + '" style="padding-left:14px"><summary>' + esc(f.q) + '</summary><div class="item-body"><p>' + esc(f.a) + '</p>' + sourcesHtml(f.sources, f.verifiedAt) + '</div></details></div>';
+        return '<div class="item"><details' + (String(params.open) === String(n) ? ' open' : '') + ' id="faq-' + n + '" style="padding-left:14px"><summary>' + esc(f.q) + '</summary><div class="item-body"><p>' + esc(f.a) + '</p>' + (f.fold ? faqFoldHtml(f) : sourcesHtml(f.sources, f.verifiedAt)) + '</div></details></div>';
       }).join('');
     }
     if (sub === 'docs') {
