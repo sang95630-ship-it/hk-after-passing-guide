@@ -125,6 +125,24 @@
     "url": "https://www.fehd.gov.hk/tc_chi/cc/newniche_monthly/ballot_result.html",
     "verifiedAt": "2026-12-30"
   },
+  "fehd_niche_arrangement": {
+    "org": "食物環境衞生署",
+    "title": "申請及編配安排（FEHB 280，PDF）",
+    "url": "https://www.fehd.gov.hk/english/cc/newniche_monthly/application_and_allocation_arrangements.pdf",
+    "verifiedAt": "2026-12-30"
+  },
+  "fehd_niche_faq": {
+    "org": "食物環境衞生署",
+    "title": "每月編配骨灰龕位常見問題",
+    "url": "https://www.fehd.gov.hk/tc_chi/cc/newniche_monthly/faq.html",
+    "verifiedAt": "2026-12-30"
+  },
+  "fehd_niche_walls": {
+    "org": "食物環境衞生署",
+    "title": "查詢可供編配的新骨灰龕位（龕牆立面圖）",
+    "url": "https://app.fehd.gov.hk/newniche/TTM/public_niche_wall_index.aspx?lang=zh-HK",
+    "verifiedAt": "2026-12-30"
+  },
   "fehd_charges": {
     "org": "食物環境衞生署",
     "title": "墳場及火葬場服務收費一覽表",
